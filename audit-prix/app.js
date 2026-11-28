@@ -189,6 +189,7 @@
 
   function renderList() {
     $('count').textContent = state.report.length;
+    $('btn-csv').disabled = !state.report.length;
     $('max').textContent = MAX_ROWS;
     var o = opts();
     $('report-list').innerHTML = state.report.length ? '<table class="list"><thead><tr><th>#</th><th>Produit</th><th>A → B</th><th>Résultat</th><th></th></tr></thead><tbody>' +
@@ -246,6 +247,14 @@
     });
     $('btn-cancel-edit').addEventListener('click', function () { state.editing = -1; refresh(); });
     $('btn-clear').addEventListener('click', function () { state.report = []; state.editing = -1; renderList(); refresh(); });
+    $('btn-csv').addEventListener('click', function () {
+      var csv = A.toCsv(state.report, $('supplier').value.trim(), opts());
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var link = document.createElement('a');
+      link.href = url; link.download = 'audit-prix-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
     $('btn-print').addEventListener('click', function () { buildReport(); window.print(); });
     $('report-list').addEventListener('click', function (e) {
       var t = e.target.closest('button[data-act]'); if (!t) return;

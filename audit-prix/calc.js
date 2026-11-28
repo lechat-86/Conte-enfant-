@@ -126,7 +126,39 @@
     }
   };
 
-  var api = { UNITS: UNITS, parseNumber: parseNumber, lineInfo: lineInfo, compare: compare, fmt: fmt };
+  /* ---------- Export CSV (Excel FR : séparateur ;, décimale ',', UTF-8 avec BOM) ---------- */
+  function csvText(v) {                       // texte : neutralise l'injection de formule
+    var t = String(v == null ? '' : v).replace(/[\r\n]+/g, ' ');
+    if (/^[=+\-@\t]/.test(t)) t = "'" + t;
+    return '"' + t.replace(/"/g, '""') + '"';
+  }
+  function csvNum(n, dec) {
+    if (n == null || isNaN(n)) return '';
+    return String(Math.round(n * Math.pow(10, dec)) / Math.pow(10, dec)).replace('.', ',');
+  }
+  function toCsv(items, supplier, opts) {
+    var head = ['N°', 'Fournisseur', 'Réf. produit A', 'Réf. produit B', 'Unité',
+      'Établissement A', 'Date A', 'Facture A', 'Prix HT carton A (€)', 'Unités par carton A', 'Contenu unitaire A', 'Quantité par carton A', 'Prix HT unitaire A (€)',
+      'Établissement B', 'Date B', 'Facture B', 'Prix HT carton B (€)', 'Unités par carton B', 'Contenu unitaire B', 'Quantité par carton B', 'Prix HT unitaire B (€)',
+      'Écart B−A (€/unité)', 'Écart B−A (%)', 'Volume mensuel B', 'Impact mensuel estimé (€)', 'Écart ≥ seuil', 'Statut', 'Motifs / notes'];
+    var rows = [head.map(csvText).join(';')];
+    items.forEach(function (it, i) {
+      var r = compare(it.a, it.b, opts), ok = r.status === 'ok';
+      var ia = lineInfo(it.a, 'A'), ib = lineInfo(it.b, 'B');
+      var uLabel = UNITS[it.a.unite] && it.a.unite === it.b.unite ? UNITS[it.a.unite].label : '';
+      rows.push([
+        String(i + 1), csvText(supplier), csvText(it.a.produit), csvText(it.b.produit), csvText(uLabel),
+        csvText(it.a.etab), csvText(it.a.date), csvText(it.a.facture), csvNum(parseNumber(it.a.prix), 4), csvNum(parseNumber(it.a.nb), 4), csvNum(parseNumber(it.a.contenu), 4), csvNum(ia.total, 4), csvNum(ok ? r.unitA : null, 6),
+        csvText(it.b.etab), csvText(it.b.date), csvText(it.b.facture), csvNum(parseNumber(it.b.prix), 4), csvNum(parseNumber(it.b.nb), 4), csvNum(parseNumber(it.b.contenu), 4), csvNum(ib.total, 4), csvNum(ok ? r.unitB : null, 6),
+        csvNum(ok ? r.gap : null, 6), csvNum(ok ? r.pct : null, 4), csvNum(r.volume, 4), csvNum(r.impact, 2),
+        csvText(ok ? (r.flagged ? 'oui' : 'non') : ''), csvText(ok ? 'Comparable' : 'À vérifier'),
+        csvText(r.reasons.concat(r.notes).join(' | '))
+      ].join(';'));
+    });
+    return '﻿' + rows.join('\r\n') + '\r\n';
+  }
+
+  var api = { toCsv: toCsv, UNITS: UNITS, parseNumber: parseNumber, lineInfo: lineInfo, compare: compare, fmt: fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Audit = api;
 })(typeof window !== 'undefined' ? window : globalThis);

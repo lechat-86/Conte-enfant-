@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { compare, parseNumber, fmt } = require('../calc.js');
+const { compare, parseNumber, fmt, toCsv } = require('../calc.js');
 
 const L = (o) => Object.assign({ etab: 'S', date: '2026-11-12', facture: 'F1', produit: 'P1',
   prix: '10', nb: '1', contenu: '1', unite: 'kg', volume: '' }, o);
@@ -100,4 +100,21 @@ test('volume invalide ignoré avec note, volume 0 accepté', () => {
 test('seuil de signalement', () => {
   assert.equal(compare(L({ prix: '100' }), L({ prix: '104' }), { threshold: 5 }).flagged, false);
   assert.equal(compare(L({ prix: '100' }), L({ prix: '105' }), { threshold: 5 }).flagged, true);
+});
+
+test('export CSV : en-tête, mozzarella, bloqué, injection de formule', () => {
+  const items = [
+    { a: L({ produit: 'MOZ', prix: '52', nb: '4', contenu: '2,5' }), b: L({ produit: 'MOZ', prix: '59', nb: '2', contenu: '5', volume: '200', etab: '=cmd|x' }) },
+    { a: L({ unite: 'kg' }), b: L({ unite: 'L' }) }
+  ];
+  const csv = toCsv(items, 'Fourn "X"', { threshold: 5 });
+  assert.ok(csv.startsWith('﻿"N°";'));
+  const lines = csv.trim().split('\r\n');
+  assert.equal(lines.length, 3);
+  assert.ok(lines[1].includes(';5,2;') && lines[1].includes(';5,9;'));
+  assert.ok(lines[1].includes(';0,7;13,4615;200;140;"oui";"Comparable";'));
+  assert.ok(lines[1].includes('"\'=cmd|x"'));
+  assert.ok(lines[1].includes('"Fourn ""X"""'));
+  assert.ok(lines[2].includes('"À vérifier"') && lines[2].includes('Unités différentes'));
+  assert.equal(lines[1].split(';').length, lines[0].split(';').length);
 });
