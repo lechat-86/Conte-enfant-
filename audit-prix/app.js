@@ -23,6 +23,29 @@
   ];
 
   var state = { report: [], editing: -1 };
+  var KEY = 'audit-prix-fournisseurs:v1';
+
+  /* ---------- Sauvegarde automatique (localStorage, ce navigateur uniquement) ---------- */
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        supplier: $('supplier').value, threshold: $('threshold').value,
+        report: state.report, a: readLine('A'), b: readLine('B')
+      }));
+      $('save-msg').textContent = 'Sauvegardé automatiquement dans ce navigateur.';
+    } catch (e) { $('save-msg').textContent = 'Sauvegarde automatique indisponible (stockage bloqué).'; }
+  }
+  function restore() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!d || !Array.isArray(d.report) || !d.a || !d.b) return false;
+      $('supplier').value = d.supplier || ''; $('threshold').value = d.threshold || '5';
+      state.report = d.report; state.editing = -1;
+      writeLine('A', d.a); writeLine('B', d.b);
+      renderList(); refresh();
+      return true;
+    } catch (e) { return false; }
+  }
 
   /* ---------- Formulaire ---------- */
   function buildForm(tag) {
@@ -97,6 +120,7 @@
     $('B-derived').textContent = derivedText('B', b);
     $('result').innerHTML = resultHtml(A.compare(a, b, opts()), b);
     var full = state.report.length >= MAX_ROWS && state.editing < 0;
+    save();
     $('btn-add').disabled = full;
     $('btn-add').textContent = state.editing >= 0 ? 'Mettre à jour la ligne ' + (state.editing + 1) : 'Ajouter cette comparaison au rapport';
     $('btn-cancel-edit').hidden = state.editing < 0;
@@ -119,6 +143,7 @@
   }
 
   function buildReport() {
+    save();
     var el = $('report');
     var supplier = $('supplier').value.trim();
     var o = opts();
@@ -229,7 +254,7 @@
       else { state.editing = i; writeLine('A', state.report[i].a); writeLine('B', state.report[i].b); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       renderList(); refresh();
     });
-    loadDemo();
+    if (!restore()) loadDemo();
   }
   init();
 })();
