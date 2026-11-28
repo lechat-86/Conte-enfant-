@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit prix fournisseurs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top no-print">
+  <h1>Audit prix fournisseurs</h1>
+  <p>Prototype local — saisie manuelle, aucune donnée envoyée ni enregistrée (tout reste dans cet onglet).</p>
+</header>
+
+<main class="no-print">
+  <section class="card" aria-labelledby="h-gen">
+    <h2 id="h-gen">Paramètres</h2>
+    <div class="grid3">
+      <label>Fournisseur <input id="supplier" type="text" autocomplete="off"></label>
+      <label>Seuil « écart à examiner » (%) <input id="threshold" type="text" inputmode="decimal" value="5"></label>
+      <div class="demo-actions">
+        <button type="button" id="btn-demo" class="secondary">Recharger la démo fictive</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair">
+    <fieldset class="card" id="box-a"><legend>Ligne A — référence</legend></fieldset>
+    <fieldset class="card" id="box-b"><legend>Ligne B — ligne comparée</legend></fieldset>
+  </section>
+
+  <section class="card" aria-live="polite" aria-labelledby="h-res">
+    <h2 id="h-res">Résultat de la comparaison</h2>
+    <div id="result"></div>
+    <div class="actions">
+      <button type="button" id="btn-add"></button>
+      <button type="button" id="btn-cancel-edit" class="secondary" hidden>Annuler la modification</button>
+      <span id="add-msg" class="hint"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row-between">
+      <h2>Rapport (<span id="count">0</span>/<span id="max"></span> lignes)</h2>
+      <div class="actions">
+        <button type="button" id="btn-print">Imprimer / enregistrer en PDF</button>
+        <button type="button" id="btn-clear" class="secondary">Vider le rapport</button>
+      </div>
+    </div>
+    <p class="hint">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » (ou « Microsoft Print to PDF »), format A4 paysage, sans en-têtes ni pieds de page.</p>
+    <div id="report-list"></div>
+  </section>
+</main>
+
+<section id="report" class="sheet" aria-label="Aperçu du rapport"></section>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
