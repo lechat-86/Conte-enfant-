@@ -1,0 +1,19 @@
+# Configuration Cloudflare du pilote — NON DÉPLOYÉE. Ne rien déployer sans accord explicite.
+name = "pilote-devis-clim"
+main = "src/cloudflare/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[r2_buckets]]
+binding = "DOSSIERS"
+bucket_name = "pilote-dossiers"       # bucket PRIVÉ : ne jamais activer l'accès public
+
+[triggers]
+crons = ["*/15 * * * *"]              # reprises d'envoi, alertes, suppressions
+
+# Secrets à définir avec « wrangler secret put » (jamais dans ce fichier) :
+#   RESEND_API_KEY, WEBHOOK_SECRET, ADMIN_TOKEN, ALERT_WEBHOOK_URL, (TURNSTILE_SECRET, TURNSTILE_SITE_KEY)
+# Variables facultatives : DESTINATAIRES, ZONE_CODES, EXPEDITEUR (remplacent pilote.config.json)

@@ -1,0 +1,55 @@
+{
+  "_aide": "FICHIER À ADAPTER pour chaque installateur. Voir README.md, section « Adapter ». cp et email sont toujours obligatoires.",
+
+  "entreprise": {
+    "nom": "Installateur de démonstration",
+    "telephone": "",
+    "couleur": "#0b5cab"
+  },
+
+  "modeTest": true,
+  "mentionDonnees": "Vos réponses et vos photos sont transmises par e-mail à l'entreprise pour étudier votre demande de devis, puis supprimées de notre outil de transfert. [TEXTE À FAIRE VALIDER AVANT LE PREMIER VRAI CLIENT]",
+
+  "destinataires": ["installateur-test@example.invalid"],
+  "expediteur": "Demandes de devis <demandes@pilote-test.invalid>",
+
+  "zone": {
+    "codes": ["69001", "69002", "69003", "69004", "69005", "69006", "69007", "69008", "69009", "69100", "69200", "69300", "69500", "69800", "38"]
+  },
+
+  "champs": {
+    "cp":        { "actif": true,  "obligatoire": true,  "libelle": "Code postal du chantier" },
+    "logement":  { "actif": true,  "obligatoire": true,  "libelle": "Type de logement" },
+    "pieces":    { "actif": true,  "obligatoire": true,  "libelle": "Nombre de pièces à climatiser" },
+    "surface":   { "actif": true,  "obligatoire": true,  "libelle": "Surface approximative à climatiser (m²)" },
+    "delai":     { "actif": true,  "obligatoire": true,  "libelle": "Délai souhaité" },
+    "nom":       { "actif": true,  "obligatoire": true,  "libelle": "Nom" },
+    "email":     { "actif": true,  "obligatoire": true,  "libelle": "Adresse e-mail" },
+    "telephone": { "actif": false, "obligatoire": false, "libelle": "Téléphone" },
+    "message":   { "actif": false, "obligatoire": false, "libelle": "Précisions (facultatif)" }
+  },
+
+  "options": {
+    "logement": ["Appartement", "Maison", "Local / autre"],
+    "pieces": ["1", "2", "3", "4", "5", "6 ou plus"],
+    "delai": ["Dès que possible", "Sous 1 mois", "Dans 1 à 3 mois", "Pas pressé, je me renseigne"]
+  },
+
+  "photos": { "max": 3, "maxOctets": 1500000 },
+
+  "dossierComplet": { "surfaceConnue": true, "photosMin": 2 },
+
+  "limites": { "requeteMaxOctets": 6000000 },
+
+  "emailPhotosIncrustees": true,
+
+  "envoi": {
+    "delaiExpirationAppelSec": 8,
+    "fenetreIdempotenceHeures": 23,
+    "reprisesMinutes": [1, 5, 15, 30, 60, 120, 240],
+    "alerteSansConfirmationHeures": [24, 48],
+    "suppressionApresLivraisonHeures": 24,
+    "plafondConservationJours": 7,
+    "bailSecondes": 300
+  }
+}

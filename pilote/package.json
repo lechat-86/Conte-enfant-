@@ -1,0 +1,13 @@
+{
+  "name": "pilote-demandes-devis-clim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pilote : demandes de devis climatisation (formulaire mobile -> e-mail installateur). Aucune dépendance.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node local/server.js",
+    "test": "node tests/run.js",
+    "test:e2e": "node tests/e2e/mobile.e2e.js"
+  }
+}

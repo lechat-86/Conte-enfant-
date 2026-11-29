@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Demande de devis climatisation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="test-bar" id="test-bar" hidden role="note">Pilote de test — utilisez des données fictives</div>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">❄</span>
+    <div><strong id="brand-name">…</strong><small>Demande de devis climatisation</small></div>
+  </div>
+</header>
+
+<main>
+<section id="view-form">
+  <div class="card intro">
+    <h1>Demander un devis</h1>
+    <p>Quelques questions pour que l’équipe puisse juger si une visite technique est utile. Environ 2 minutes.</p>
+  </div>
+
+  <form id="form" novalidate autocomplete="off">
+    <div class="card">
+      <h2>Le chantier</h2>
+
+      <div class="field" data-champ="cp">
+        <label for="cp"><span class="lbl"></span></label>
+        <input id="cp" name="cp" inputmode="numeric" maxlength="5" placeholder="ex. 69003" autocomplete="off">
+        <p class="err" id="err-cp" hidden></p>
+      </div>
+
+      <fieldset class="field" data-champ="logement">
+        <legend><span class="lbl"></span></legend>
+        <div class="choices" id="logement"></div>
+        <p class="err" id="err-logement" hidden></p>
+      </fieldset>
+
+      <div class="field" data-champ="pieces">
+        <label for="pieces"><span class="lbl"></span></label>
+        <select id="pieces" name="pieces"></select>
+        <p class="err" id="err-pieces" hidden></p>
+      </div>
+
+      <div class="field" data-champ="surface">
+        <label for="surface"><span class="lbl"></span></label>
+        <input id="surface" name="surface" type="number" inputmode="numeric" min="5" max="1000" placeholder="ex. 60">
+        <label class="check"><input type="checkbox" id="surface-unknown"><span>Je ne sais pas</span></label>
+        <p class="err" id="err-surface" hidden></p>
+      </div>
+
+      <div class="field" data-champ="delai">
+        <label for="delai"><span class="lbl"></span></label>
+        <select id="delai" name="delai"></select>
+        <p class="err" id="err-delai" hidden></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Photos <span class="opt">facultatif · <span id="photo-max">3</span> max</span></h2>
+      <p class="hint">Des photos évitent souvent un déplacement inutile. Prenez simplement :</p>
+      <ul class="tips">
+        <li><span class="tip-ico">🛋</span><div><strong>La pièce</strong> : vue d’ensemble, depuis l’entrée, avec le mur où irait l’unité intérieure.</div></li>
+        <li><span class="tip-ico">🏠</span><div><strong>L’emplacement extérieur</strong> : balcon, façade ou jardin où irait l’unité extérieure.</div></li>
+      </ul>
+      <div class="photos" id="photo-grid"></div>
+      <label class="btn secondary full" id="photo-add-label">
+        <span>📷 Ajouter une photo</span>
+        <input id="photo-input" type="file" accept="image/*" multiple hidden>
+      </label>
+      <p class="err" id="err-photos" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>Vos coordonnées</h2>
+      <div class="field" data-champ="nom">
+        <label for="nom"><span class="lbl"></span></label>
+        <input id="nom" name="nom" autocomplete="off" placeholder="Prénom Nom">
+        <p class="err" id="err-nom" hidden></p>
+      </div>
+      <div class="field" data-champ="email">
+        <label for="email"><span class="lbl"></span></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="off" placeholder="prenom@exemple.fr">
+        <p class="err" id="err-email" hidden></p>
+      </div>
+      <div class="field" data-champ="telephone">
+        <label for="telephone"><span class="lbl"></span></label>
+        <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="off">
+        <p class="err" id="err-telephone" hidden></p>
+      </div>
+      <div class="field" data-champ="message">
+        <label for="message"><span class="lbl"></span></label>
+        <textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
+        <p class="err" id="err-message" hidden></p>
+      </div>
+
+      <!-- piège à robots : invisible pour les humains -->
+      <div class="hp" aria-hidden="true"><label>Ne pas remplir <input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+      <div id="turnstile"></div>
+
+      <button type="submit" id="submit" class="btn primary full">Envoyer ma demande</button>
+      <p class="err block" id="err-global" role="alert" hidden></p>
+      <p class="hint small center" id="mention"></p>
+    </div>
+  </form>
+</section>
+
+<section id="view-done" hidden>
+  <div class="card done" tabindex="-1" id="done-card">
+    <div class="done-ico" aria-hidden="true">✓</div>
+    <h1>Demande enregistrée</h1>
+    <p>Merci <span id="done-nom"></span>. Votre demande est enregistrée sous la référence <strong id="done-ref"></strong>.</p>
+    <p><span id="done-company"></span> l’étudie et vous répondra par e-mail à <strong id="done-email"></strong>.</p>
+    <p class="hint">Pensez à vérifier vos courriers indésirables.</p>
+    <button type="button" id="btn-again" class="btn secondary full">Faire une nouvelle demande</button>
+  </div>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

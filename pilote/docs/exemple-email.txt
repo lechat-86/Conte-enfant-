@@ -1,0 +1,30 @@
+Objet : [Dans la zone] Demande de devis clim — 69003 — Appartement, 3 pièce(s)
+De : Demandes de devis <demandes@pilote-test.invalid>
+À : installateur-test@example.invalid
+Répondre à : camille.test@example.invalid
+Pièces jointes : photo-1.jpg, photo-2.jpg, photo-3.jpg
+
+NOUVELLE DEMANDE DE DEVIS — Installateur de démonstration
+Réf. 8482B1F1 · reçue le 1 décembre 2026 à 10:42
+(Pilote de test — données fictives)
+
+✓ DANS VOTRE ZONE
+Dossier complet : vous avez de quoi décider si une visite vaut le déplacement.
+
+DEMANDE
+- Nom : Camille Martin (fictif)
+- E-mail : camille.test@example.invalid
+- Logement : Appartement
+- Pièces à climatiser : 3
+- Surface : 62 m²
+- Délai souhaité : Sous 1 mois
+- Code postal : 69003
+
+Aucune information manquante.
+
+PHOTOS (3/3)
+- photo-1.jpg (jointe)
+- photo-2.jpg (jointe)
+- photo-3.jpg (jointe)
+
+Pour répondre : utilisez « Répondre » (adresse : camille.test@example.invalid).
