@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Démo – Demande de devis climatisation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar" role="note">Démonstration — utilisez des données fictives</div>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">❄</span>
+    <div>
+      <strong>AéroConfort Sud-Est</strong>
+      <small>Installateur fictif · climatisation</small>
+    </div>
+  </div>
+  <nav class="steps" aria-label="Écrans de la démonstration">
+    <button type="button" id="tab-client" class="tab active" aria-current="page">① Côté particulier</button>
+    <button type="button" id="tab-pro" class="tab" disabled aria-disabled="true">② Côté installateur</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ ÉCRAN 1 : PARTICULIER ============ -->
+<section id="view-client" class="view">
+  <div class="card intro">
+    <h1>Demander un devis</h1>
+    <p>Quelques questions pour que l’installateur puisse juger si une visite technique est utile. Environ 2 minutes.</p>
+    <button type="button" id="btn-example" class="btn secondary full">✨ Essayer avec un exemple</button>
+  </div>
+
+  <form id="form" novalidate autocomplete="off">
+    <div class="card">
+      <h2>Le chantier</h2>
+
+      <div class="field">
+        <label for="cp">Code postal du chantier</label>
+        <input id="cp" name="cp" inputmode="numeric" maxlength="5" placeholder="ex. 69003" autocomplete="off">
+        <p class="err" id="err-cp" hidden></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Type de logement</legend>
+        <div class="choices" id="logement">
+          <label class="chip"><input type="radio" name="logement" value="Appartement"><span>Appartement</span></label>
+          <label class="chip"><input type="radio" name="logement" value="Maison"><span>Maison</span></label>
+          <label class="chip"><input type="radio" name="logement" value="Local / autre"><span>Autre</span></label>
+        </div>
+        <p class="err" id="err-logement" hidden></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="pieces">Nombre de pièces à climatiser</label>
+        <select id="pieces" name="pieces">
+          <option value="">Choisir…</option>
+          <option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option><option>6 ou plus</option>
+        </select>
+        <p class="err" id="err-pieces" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="surface">Surface approximative à climatiser (m²)</label>
+        <input id="surface" name="surface" type="number" inputmode="numeric" min="5" max="1000" placeholder="ex. 60">
+        <label class="check"><input type="checkbox" id="surface-unknown"><span>Je ne sais pas</span></label>
+        <p class="err" id="err-surface" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="delai">Délai souhaité</label>
+        <select id="delai" name="delai">
+          <option value="">Choisir…</option>
+          <option>Dès que possible</option>
+          <option>Sous 1 mois</option>
+          <option>Dans 1 à 3 mois</option>
+          <option>Pas pressé, je me renseigne</option>
+        </select>
+        <p class="err" id="err-delai" hidden></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Photos <span class="opt">facultatif · 3 max</span></h2>
+      <p class="hint">Des photos évitent souvent un déplacement inutile. Prenez simplement :</p>
+      <ul class="tips">
+        <li><span class="tip-ico">🛋</span><div><strong>La pièce</strong> : vue d’ensemble, depuis l’entrée, avec le mur où irait l’unité intérieure.</div></li>
+        <li><span class="tip-ico">🏠</span><div><strong>L’emplacement extérieur</strong> : balcon, façade ou jardin où irait l’unité extérieure.</div></li>
+      </ul>
+      <div class="photos" id="photo-grid"></div>
+      <label class="btn secondary full" id="photo-add-label">
+        <span>📷 Ajouter une photo</span>
+        <input id="photo-input" type="file" accept="image/*" multiple hidden>
+      </label>
+      <p class="err" id="err-photos" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>Vos coordonnées</h2>
+      <div class="field">
+        <label for="nom">Nom</label>
+        <input id="nom" name="nom" autocomplete="off" placeholder="Prénom Nom (fictif)">
+        <p class="err" id="err-nom" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="off" placeholder="prenom@exemple.fr">
+        <p class="err" id="err-email" hidden></p>
+      </div>
+      <button type="submit" class="btn primary full">Envoyer ma demande</button>
+      <p class="hint small center">Démo : rien n’est envoyé. Les saisies restent dans cette page et disparaissent à la fermeture ou à l’actualisation.</p>
+    </div>
+  </form>
+</section>
+
+<!-- ============ ÉCRAN 2 : INSTALLATEUR ============ -->
+<section id="view-pro" class="view" hidden>
+  <div class="pro-note">
+    <strong>Aperçu de l’e-mail que l’installateur recevrait.</strong>
+    Aucun e-mail ni SMS n’est envoyé dans cette démo.
+  </div>
+
+  <article class="mail" aria-label="Aperçu de l’e-mail reçu">
+    <div class="mail-head">
+      <div><span>De</span> demandes@aeroconfort-demo.example</div>
+      <div><span>À</span> equipe-devis@aeroconfort-demo.example</div>
+      <div><span>Objet</span> <b id="m-subject"></b></div>
+    </div>
+
+    <div class="mail-body">
+      <div class="zone-row">
+        <span id="zone-badge" class="badge"></span>
+        <span class="zone-cp" id="zone-cp"></span>
+      </div>
+      <p class="verdict" id="verdict"></p>
+
+      <h3>Demande</h3>
+      <dl class="facts" id="facts"></dl>
+
+      <div id="missing-box" class="missing" hidden>
+        <h3>⚠ Informations manquantes</h3>
+        <ul id="missing-list"></ul>
+      </div>
+      <div id="complete-box" class="complete" hidden>✓ Aucune information facultative manquante.</div>
+
+      <h3>Photos <span class="count" id="photo-count"></span></h3>
+      <div class="gallery" id="gallery"></div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-visit">Proposer une visite</button>
+        <button type="button" class="btn secondary" id="btn-clarify">Demander une précision</button>
+      </div>
+    </div>
+  </article>
+
+  <details class="card zone-edit">
+    <summary>Zone d’intervention (démo, modifiable)</summary>
+    <p class="hint">Codes postaux complets séparés par des espaces ou virgules. Un préfixe (ex. <code>69</code>) couvre tout le département. La fiche se met à jour immédiatement.</p>
+    <textarea id="zone-input" rows="4" spellcheck="false" aria-label="Liste des codes postaux de la zone"></textarea>
+    <button type="button" class="btn ghost" id="zone-reset">Rétablir la liste d’origine</button>
+  </details>
+
+  <button type="button" class="btn ghost full" id="btn-new">← Nouvelle demande</button>
+</section>
+</main>
+
+<footer class="foot">Démonstration — utilisez des données fictives · Aucune donnée transmise ni conservée</footer>
+
+<!-- Brouillon d'e-mail -->
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2 id="sheet-title">Brouillon</h2>
+      <button type="button" class="close" id="sheet-close" aria-label="Fermer">✕</button>
+    </div>
+    <p class="warn" id="sheet-warn" hidden></p>
+    <div class="field"><label for="d-to">À</label><input id="d-to"></div>
+    <div class="field"><label for="d-subject">Objet</label><input id="d-subject"></div>
+    <div class="field"><label for="d-body">Message</label><textarea id="d-body" rows="12"></textarea></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" id="d-copy">Copier le brouillon</button>
+      <button type="button" class="btn ghost" id="d-close2">Fermer</button>
+    </div>
+    <p class="hint small" id="d-status" role="status" aria-live="polite">Brouillon uniquement : rien n’est envoyé.</p>
+  </div>
+</div>
+
+<!-- Zoom photo -->
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button type="button" class="close light" id="lb-close" aria-label="Fermer">✕</button>
+  <img id="lb-img" alt="">
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Démo statique — demande de devis climatisation (installateur fictif)
+
+Ouvrir : double-cliquer sur index.html (Windows : s'ouvre dans Edge/Chrome).
+Héberger : déposer tout ce dossier tel quel (index.html, style.css, app.js) sur un hébergement statique.
+Aucun serveur, compte, API ni IA. Aucune donnée transmise ni stockée (mémoire de la page uniquement).
+Zone de démonstration : modifiable dans l'écran installateur, ou valeur par défaut DEFAULT_ZONE dans app.js.
