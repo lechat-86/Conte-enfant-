@@ -3,3 +3,5 @@ node_modules/
 .wrangler/
 .dev.vars
 tests/e2e/captures/
+.env.local
+*.env.local

@@ -10,12 +10,19 @@ import { createApp } from '../src/core.js';
 import { fsStorage } from '../src/storage/fs.js';
 import { createSimulator } from './simulator.js';
 import { escapeHtml as h } from '../src/util.js';
+import { loadEnvFile } from './env.js';
+import { resendProvider } from '../src/providers/resend.js';
+import { guardedProvider } from '../src/providers/garde.js';
+import { sign } from '../src/svix.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+loadEnvFile(process.env.ENV_FILE || path.join(root, 'local', '.env.local'));   // secrets locaux, jamais versionnés
 const PORT = Number(process.env.PORT || 8787);
 const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(root, 'local', 'data');
-const SIM_MODE = process.env.SIM_MODE || 'auto';               // auto : « livré » après SIM_DELAY_MS ; manual : boutons de la boîte de test
+const MODE = process.env.MODE_ENVOI || 'simulateur';             // « simulateur » (par défaut) ou « resend » (envoi réel vers UNE adresse de test)
+const SIM_MODE = process.env.SIM_MODE || 'auto';                 // simulateur : « auto » ou « manual »
 const SIM_DELAY_MS = Number(process.env.SIM_DELAY_MS || 2500);
+const POLL_MS = Number(process.env.POLL_MS || 15000);
 const WEBHOOK_SECRET = 'whsec_' + Buffer.from('secret-local-de-test-0123456789ab').toString('base64');
 const ADMIN_TOKEN = 'admin-local-test';
 
@@ -24,17 +31,49 @@ const storage = fsStorage(path.join(DATA, 'store'));
 const alertsFile = path.join(DATA, 'alertes.log');
 fs.mkdirSync(DATA, { recursive: true });
 
-let app;
-const sim = createSimulator({
-  dir: path.join(DATA, 'boite-test'), webhookSecret: WEBHOOK_SECRET,
-  deliver: (headers, body) => app.handle(new Request('http://local/api/webhook', { method: 'POST', headers, body }))
-});
+const maskMail = (a) => a.replace(/^(.{2}).*(@.*)$/, '$1***$2');
+let provider, rawResend = null, sim = null, app;
+if (MODE === 'resend') {
+  const key = process.env.RESEND_API_KEY || '', to = (process.env.DESTINATAIRE_TEST || '').trim();
+  if (!/^re_[A-Za-z0-9_]+$/.test(key) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) {
+    console.error('\nMode d’envoi réel : configuration incomplète (clé API ou adresse du destinataire manquante ou invalide).');
+    console.error('Lancez :  npm run config-test   (la clé est saisie de façon masquée et n’est jamais affichée).\n');
+    process.exit(1);
+  }
+  config.destinataires = [to];                                              // SEUL destinataire possible
+  config.expediteur = 'Pilote test <onboarding@resend.dev>';               // adresse de test Resend : aucun domaine à acheter
+  rawResend = resendProvider({ apiKey: key, timeoutMs: config.envoi.delaiExpirationAppelSec * 1000, baseUrl: process.env.RESEND_API_URL || 'https://api.resend.com' });
+  provider = guardedProvider(rawResend, { allowedTo: to, allowedFromContains: 'onboarding@resend.dev' });
+} else {
+  sim = createSimulator({
+    dir: path.join(DATA, 'boite-test'), webhookSecret: WEBHOOK_SECRET,
+    deliver: (headers, body) => app.handle(new Request('http://local/api/webhook', { method: 'POST', headers, body }))
+  });
+  provider = sim.provider;
+}
 app = createApp({
-  config, storage, provider: sim.provider,
+  config, storage, provider,
   secrets: { webhook: WEBHOOK_SECRET, admin: ADMIN_TOKEN },
   alert: async (a) => { const line = `${new Date().toISOString()} ALERTE ${a.kind} réf.${a.ref} — ${a.message}`; console.log(line); fs.appendFileSync(alertsFile, line + '\n'); },
   log: (...a) => console.log('[log]', ...a)
 });
+
+/* Envoi réel : pas d'adresse publique pour recevoir les notifications du prestataire, donc on interroge
+   périodiquement « dernier événement » de chaque e-mail accepté et on le traduit en notification signée. */
+async function pollResend() {
+  for (const o of await storage.list('d/')) {
+    if (!o.key.endsWith('/state.json')) continue;
+    const s = JSON.parse(new TextDecoder().decode((await storage.get(o.key)).data));
+    if (!s.emailId || !['acceptee', 'sans_nouvelles'].includes(s.statut)) continue;
+    let last; try { last = (await rawResend.retrieve(s.emailId)).lastEvent; } catch { continue; }
+    const type = { delivered: 'delivered', sent: 'sent', bounced: 'bounced', failed: 'failed', complained: 'complained', suppressed: 'bounced' }[last];
+    if (!type || (type === 'sent')) continue;
+    const body = JSON.stringify({ type: `email.${type}`, created_at: new Date().toISOString(), data: { email_id: s.emailId, tags: { dossier: s.id } } });
+    const mid = `poll_${s.emailId}_${last}`, ts = String(Math.floor(Date.now() / 1000));
+    await app.handle(new Request('http://local/api/webhook', { method: 'POST', headers: { 'svix-id': mid, 'svix-timestamp': ts, 'svix-signature': await sign(WEBHOOK_SECRET, mid, ts, body) }, body }));
+  }
+}
+if (MODE === 'resend') setInterval(() => pollResend().catch(() => {}), POLL_MS);
 setInterval(() => app.maintenance().catch((e) => console.log('maintenance', e.message)), 60_000);
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -52,6 +91,10 @@ a{color:#0b5cab}button{font:inherit;padding:6px 10px;margin:2px;cursor:pointer}.
 
 async function mailbox(url, req) {
   const p = url.pathname;
+  if (MODE === 'resend' && p !== '/boite-test/dossiers' && p !== '/boite-test/action') {
+    return page('Envoi réel', `<h1>Mode envoi réel (Resend)</h1><p>Les e-mails ne sont pas stockés ici : ils arrivent dans la boîte de <b>${h(maskMail(config.destinataires[0]))}</b> (pensez au dossier Spam).</p>
+      <p><a href="/boite-test/dossiers">Suivi des dossiers (acceptée → livrée)</a> · <a href="/">Formulaire</a></p>`);
+  }
   if (p === '/boite-test') {
     const rows = sim.list().map((m) => `<tr><td>${new Date(m.at).toLocaleString('fr-FR')}</td><td><a href="/boite-test/${m.id}">${h(m.subject)}</a></td><td>${h(m.replyTo)}</td><td><span class="pill">${h(m.statut)}</span></td></tr>`).join('');
     return page('Boîte de test', `<h1>Boîte de test (${h(config.destinataires.join(', '))})</h1><p><a href="/boite-test/dossiers">Suivi des dossiers (états et décisions humaines)</a> · <a href="/">Formulaire</a></p>
@@ -109,7 +152,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) {
       const resp = await app.handle(request);
       // En mode automatique, le simulateur confirme la livraison après un court délai.
-      if (SIM_MODE === 'auto' && url.pathname === '/api/demande' && resp.status === 201) {
+      if (sim && SIM_MODE === 'auto' && url.pathname === '/api/demande' && resp.status === 201) {
         setTimeout(() => sim.list().filter((m) => m.statut === 'accepté').forEach((m) => sim.emit(m.id, 'delivered').catch(() => {})), SIM_DELAY_MS);
       }
       return send(res, resp);
@@ -129,9 +172,15 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   const lan = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => i.address);
-  console.log('\nPilote — SERVEUR LOCAL DE TEST (simulateur d’e-mail : rien n’est envoyé)\n');
+  if (MODE === 'resend') {
+    console.log('\nPilote — ENVOI RÉEL DE TEST via Resend (adresse d’expédition de test, sans domaine)');
+    console.log(`  Seul destinataire possible : ${maskMail(config.destinataires[0])}   (clé API : chargée, jamais affichée)\n`);
+  } else {
+    console.log('\nPilote — SERVEUR LOCAL DE TEST (simulateur d’e-mail : rien n’est envoyé)\n');
+  }
   console.log(`  Formulaire (PC)        : http://localhost:${PORT}/`);
-  lan.forEach((ip) => console.log(`  Formulaire (téléphone) : http://${ip}:${PORT}/   (même Wi-Fi que le PC)`));
-  console.log(`  Boîte de test          : http://localhost:${PORT}/boite-test`);
-  console.log(`  Mode de livraison simulée : ${SIM_MODE}${SIM_MODE === 'auto' ? ` (livré après ${SIM_DELAY_MS} ms)` : ' (boutons dans la boîte de test)'}\n`);
+  lan.forEach((ip) => console.log(`  Formulaire (iPhone)    : http://${ip}:${PORT}/   (même Wi-Fi que le PC)`));
+  console.log(`  ${MODE === 'resend' ? 'Suivi des dossiers' : 'Boîte de test'}          : http://localhost:${PORT}/${MODE === 'resend' ? 'boite-test/dossiers' : 'boite-test'}`);
+  if (MODE !== 'resend') console.log(`  Mode de livraison simulée : ${SIM_MODE}${SIM_MODE === 'auto' ? ` (livré après ${SIM_DELAY_MS} ms)` : ' (boutons dans la boîte de test)'}`);
+  console.log('');
 });

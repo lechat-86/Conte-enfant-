@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Pilote : demandes de devis climatisation (formulaire mobile -> e-mail installateur). Aucune dépendance.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node local/server.js",
     "test": "node tests/run.js",
-    "test:e2e": "node tests/e2e/mobile.e2e.js"
+    "test:e2e": "node tests/e2e/mobile.e2e.js",
+    "config-test": "node local/configurer-test.js",
+    "envoi-test": "node local/envoyer-test.js",
+    "start:reel": "node local/server.js"
   }
 }
