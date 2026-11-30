@@ -1,0 +1,96 @@
+{
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Sept heures quarante-deux. Mets tes chaussures ! Pour la quatrième fois.",
+   "caption": "7h42. « Mets tes chaussures ! »\nPour la 4e fois.",
+   "start": 0.25,
+   "dur": 4.261
+  },
+  {
+   "id": "pb",
+   "text": "Chaque matin, la même chanson.",
+   "caption": "Chaque matin,\nla même chanson.",
+   "start": 4.811,
+   "dur": 2.194
+  },
+  {
+   "id": "idea",
+   "text": "Et si tout était écrit, là, sur le frigo ?",
+   "caption": null,
+   "start": 7.405,
+   "dur": 2.914
+  },
+  {
+   "id": "prod",
+   "text": "Voici la routine foot : six étapes le matin, six le soir.",
+   "caption": "La routine foot :\n6 étapes le matin, 6 le soir",
+   "start": 10.719,
+   "dur": 3.82
+  },
+  {
+   "id": "t1",
+   "text": "Il se lève.",
+   "caption": "Il se lève.",
+   "start": 14.889,
+   "dur": 1.08
+  },
+  {
+   "id": "t2",
+   "text": "Il s'habille.",
+   "caption": "Il s'habille.",
+   "start": 16.049,
+   "dur": 1.045
+  },
+  {
+   "id": "t3",
+   "text": "Il déjeune.",
+   "caption": "Il déjeune.",
+   "start": 17.174,
+   "dur": 1.091
+  },
+  {
+   "id": "t4",
+   "text": "Il se brosse les dents.",
+   "caption": "Il se brosse les dents.",
+   "start": 18.345,
+   "dur": 1.416
+  },
+  {
+   "id": "t5",
+   "text": "Il se coiffe.",
+   "caption": "Il se coiffe.",
+   "start": 19.841,
+   "dur": 0.929
+  },
+  {
+   "id": "t6",
+   "text": "Il prépare son cartable.",
+   "caption": "Il prépare son cartable.",
+   "start": 20.85,
+   "dur": 1.637
+  },
+  {
+   "id": "self",
+   "text": "Et c'est lui qui coche.",
+   "caption": "Et c'est lui qui coche.",
+   "start": 22.787,
+   "dur": 1.382
+  },
+  {
+   "id": "ben",
+   "text": "Moins de rappels pour vous. Un peu plus d'autonomie pour lui.",
+   "caption": null,
+   "start": 24.669,
+   "dur": 3.007
+  },
+  {
+   "id": "cta",
+   "text": "Le tableau de routine foot, PDF à imprimer, dès trois euros vingt. Sur Etsy, chez Feuille Volante Cie.",
+   "caption": null,
+   "start": 28.126,
+   "dur": 5.851
+  }
+ ],
+ "total": 34.88
+}
