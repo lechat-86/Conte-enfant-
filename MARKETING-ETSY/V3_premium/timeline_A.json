@@ -1,0 +1,148 @@
+{
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Marre de répéter dix fois les mêmes choses chaque matin ?",
+   "start": 0.1,
+   "dur": 2.39,
+   "chunks": [
+    {
+     "text": "Marre de répéter",
+     "start": 0.1,
+     "end": 0.821
+    },
+    {
+     "text": "10 fois",
+     "start": 0.821,
+     "end": 1.137
+    },
+    {
+     "text": "les mêmes choses",
+     "start": 1.137,
+     "end": 1.859
+    },
+    {
+     "text": "chaque matin ?",
+     "start": 1.859,
+     "end": 2.49
+    }
+   ],
+   "hl": [
+    "10 fois"
+   ]
+  },
+  {
+   "id": "prod",
+   "text": "Voici le tableau de routine : six étapes le matin, six le soir.",
+   "start": 2.71,
+   "dur": 3.429,
+   "chunks": [
+    {
+     "text": "Le tableau de routine",
+     "start": 2.71,
+     "end": 4.242
+    },
+    {
+     "text": "6 étapes le matin",
+     "start": 4.242,
+     "end": 5.482
+    },
+    {
+     "text": "6 le soir",
+     "start": 5.482,
+     "end": 6.139
+    }
+   ],
+   "hl": [
+    "6 étapes",
+    "6 le soir"
+   ]
+  },
+  {
+   "id": "coche",
+   "text": "Votre enfant coche lui-même chaque mission réussie.",
+   "start": 6.339,
+   "dur": 2.241,
+   "chunks": [
+    {
+     "text": "Votre enfant",
+     "start": 6.339,
+     "end": 6.899
+    },
+    {
+     "text": "coche lui-même",
+     "start": 6.899,
+     "end": 7.553
+    },
+    {
+     "text": "chaque mission réussie",
+     "start": 7.553,
+     "end": 8.58
+    }
+   ],
+   "hl": [
+    "coche lui-même"
+   ]
+  },
+  {
+   "id": "ben",
+   "text": "Moins de rappels pour vous, un peu plus d'autonomie pour lui.",
+   "start": 8.78,
+   "dur": 2.597,
+   "chunks": [
+    {
+     "text": "Moins de rappels",
+     "start": 8.78,
+     "end": 9.522
+    },
+    {
+     "text": "pour vous",
+     "start": 9.522,
+     "end": 9.939
+    },
+    {
+     "text": "un peu plus d'autonomie",
+     "start": 9.939,
+     "end": 11.006
+    },
+    {
+     "text": "pour lui",
+     "start": 11.006,
+     "end": 11.377
+    }
+   ],
+   "hl": [
+    "Moins de rappels",
+    "autonomie"
+   ]
+  },
+  {
+   "id": "cta",
+   "text": "À télécharger et à imprimer chez soi. Disponible sur Etsy à trois euros vingt.",
+   "start": 11.627,
+   "dur": 4.582,
+   "chunks": [
+    {
+     "text": "À télécharger et à imprimer chez soi",
+     "start": 11.627,
+     "end": 14.245
+    },
+    {
+     "text": "Disponible sur Etsy",
+     "start": 14.245,
+     "end": 15.627
+    },
+    {
+     "text": "à 3,20 €",
+     "start": 15.627,
+     "end": 16.209
+    }
+   ],
+   "hl": [
+    "3,20 €"
+   ]
+  }
+ ],
+ "total": 18.41,
+ "ext": 1
+}

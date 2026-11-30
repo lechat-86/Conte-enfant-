@@ -1,0 +1,143 @@
+{
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Et si votre enfant savait quoi faire, sans que vous ayez à le répéter ?",
+   "start": 0.1,
+   "dur": 3.056,
+   "chunks": [
+    {
+     "text": "Et si votre enfant",
+     "start": 0.1,
+     "end": 0.909
+    },
+    {
+     "text": "savait quoi faire,",
+     "start": 0.909,
+     "end": 1.718
+    },
+    {
+     "text": "sans que vous",
+     "start": 1.718,
+     "end": 2.302
+    },
+    {
+     "text": "ayez à le répéter ?",
+     "start": 2.302,
+     "end": 3.156
+    }
+   ],
+   "hl": [
+    "savait quoi faire,"
+   ]
+  },
+  {
+   "id": "prod",
+   "text": "Une feuille sur le frigo : six étapes le matin, six le soir.",
+   "start": 3.376,
+   "dur": 3.225,
+   "chunks": [
+    {
+     "text": "Une feuille sur le frigo",
+     "start": 3.376,
+     "end": 4.924
+    },
+    {
+     "text": "6 étapes le matin",
+     "start": 4.924,
+     "end": 6.02
+    },
+    {
+     "text": "6 le soir",
+     "start": 6.02,
+     "end": 6.601
+    }
+   ],
+   "hl": [
+    "6 étapes",
+    "6 le soir"
+   ]
+  },
+  {
+   "id": "coche",
+   "text": "Il coche lui-même chaque mission réussie.",
+   "start": 6.801,
+   "dur": 1.724,
+   "chunks": [
+    {
+     "text": "Il coche lui-même",
+     "start": 6.801,
+     "end": 7.553
+    },
+    {
+     "text": "chaque mission réussie",
+     "start": 7.553,
+     "end": 8.525
+    }
+   ],
+   "hl": [
+    "coche lui-même"
+   ]
+  },
+  {
+   "id": "ben",
+   "text": "Moins de rappels pour vous, un peu plus d'autonomie pour lui.",
+   "start": 8.725,
+   "dur": 2.568,
+   "chunks": [
+    {
+     "text": "Moins de rappels",
+     "start": 8.725,
+     "end": 9.459
+    },
+    {
+     "text": "pour vous",
+     "start": 9.459,
+     "end": 9.872
+    },
+    {
+     "text": "un peu plus d'autonomie",
+     "start": 9.872,
+     "end": 10.927
+    },
+    {
+     "text": "pour lui",
+     "start": 10.927,
+     "end": 11.293
+    }
+   ],
+   "hl": [
+    "Moins de rappels",
+    "autonomie"
+   ]
+  },
+  {
+   "id": "cta",
+   "text": "À télécharger et à imprimer chez soi. Disponible sur Etsy à trois euros vingt.",
+   "start": 11.543,
+   "dur": 4.586,
+   "chunks": [
+    {
+     "text": "À télécharger et à imprimer chez soi",
+     "start": 11.543,
+     "end": 14.164
+    },
+    {
+     "text": "Disponible sur Etsy",
+     "start": 14.164,
+     "end": 15.547
+    },
+    {
+     "text": "à 3,20 €",
+     "start": 15.547,
+     "end": 16.129
+    }
+   ],
+   "hl": [
+    "3,20 €"
+   ]
+  }
+ ],
+ "total": 18.33,
+ "ext": 1
+}
