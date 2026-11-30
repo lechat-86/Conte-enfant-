@@ -10,6 +10,7 @@ CREAM=tuple(CFG.get("bg",CREAM)); RED=tuple(CFG.get("accent",RED)); BLOB=tuple(C
 src = Image.open(HERE/"photos_reference"/CFG["src"]).convert("RGB")
 page=src.crop(tuple(CFG["page"])); title=src.crop(tuple(CFG["title"])); top=src.crop(tuple(CFG["top"]))
 SC=CFG["scenes"]
+detail=src.crop(tuple(CFG["detail"])) if "detail" in CFG else top
 def wrap(d,t,f,w):
     out=[]
     for para in t.split("\n"):
@@ -28,6 +29,7 @@ def frame(kind,text,i):
     c=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(c)
     d.ellipse((600,-250,1300,450),fill=BLOB); d.ellipse((-300,1500,400,2200),fill=BLOB)
     big = kind in("hook","pb","cta")
+    if kind=="steps": big=False
     f=F("ExtraBold",82 if kind!="cta" and big else (66 if kind=="cta" else 62)); ls=wrap(d,text,f,900)
     y=150 if kind!="cta" else 1000
     if kind in ("pb",): y=380
@@ -38,6 +40,15 @@ def frame(kind,text,i):
     if kind in("hook","page","page2"):
         sh,im,m=card(top if kind=="page2" else page,900 if kind=="page2" else (700 if kind=="hook" else 760)); x=(W-im.width)//2; yy=max(y+60,560) if kind!="hook" else y+80
         c.paste(sh,(x-40,yy-40),sh); c.paste(im,(x,yy),m)
+    if kind=="detail":
+        cw=940; sh,im,m=card(detail,cw); x=(W-im.width)//2; yy=y+90; c.paste(sh,(x-40,yy-40),sh); c.paste(im,(x,yy),m)
+    if kind=="steps":
+        yy=y+60
+        for i,stp in enumerate(CFG["steps"],1):
+            d.rounded_rectangle((70,yy,1010,yy+170),36,fill=(255,255,255)); d.ellipse((100,yy+35,200,yy+135),fill=RED)
+            d.text((150-d.textlength(str(i),font=F("ExtraBold",58))/2,yy+52),str(i),font=F("ExtraBold",58),fill="white")
+            d.text((240,yy+48),stp,font=F("SemiBold",56),fill=DARK); yy+=200
+        cw=min(820,int((H-yy-60)*detail.width/detail.height)); sh,im,m=card(detail,cw); x=(W-im.width)//2; c.paste(sh,(x-40,yy+10),sh); c.paste(im,(x,yy+50),m)
     if kind=="info":
         sh,im,m=card(title,940); x=(W-im.width)//2; yy=y+80; c.paste(sh,(x-40,yy-40),sh); c.paste(im,(x,yy),m)
     if kind=="cta":
