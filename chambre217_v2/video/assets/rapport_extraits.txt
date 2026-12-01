@@ -1,0 +1,44 @@
+ph_a  (a02 p.1)
+   mots visibles : J O U E U R A · A F FA I R E 0 2 La bande effacée Dossier confidentiel : décrivez-le, ne le montrez pas. Le contexte La collectionneuse Nora a confié une bande rare à la salle d’écoute de la Maison du Son. Elle était rangée dans la vitrine d’archives de la salle. À la fin de la séance de 20 h 30, la bande de Nora s’est révélée remplacée par une bande vierge. Six personnes assistaient à la séance, assises autour de la grande table. Les chaises sont vissées au sol. Le technicien, au pupitre, surveillait ses réglages. 1 / 11
+   floutées : 0 zone(s)
+   interdits visibles : aucun
+
+ph_b  (b02 p.1)
+   mots visibles : J O U E U R B · A F FA I R E 0 2 La bande effacée Dossier partageable seul : il ne contient que votre moitié des indices. Le contexte La collectionneuse Nora a confié une bande rare à la salle d’écoute de la Maison du Son. Elle était rangée dans la vitrine d’archives de la salle. À la fin de la séance de 20 h 30, la bande de Nora s’est révélée remplacée par une bande vierge. Six personnes assistaient à la séance, assises autour de la grande table. Les chaises sont vissées au sol. Le technicien, au pupitre, surveillait ses réglages. 1 / 10
+   floutées : 0 zone(s)
+   interdits visibles : aucun
+
+plan  (a02 p.7)
+   mots visibles : Plan de la salle (vue de dessus) 1 4 2 TA B L E 5 PUPITRE E T R O P 2 m
+   floutées : 0 zone(s)
+   interdits visibles : aucun
+
+dep  (b02 p.5)
+   mots visibles : Votre dossier : la déposition Le technicien ne connaît pas les numéros de chaises : il décrit les positions avec ses propres mots. CE QU’IL A VU
+   floutées : 1 zone(s)
+   interdits visibles : aucun
+
+car  (a03 p.4)
+   mots visibles : Votre dossier CARNET D’ACCUEIL DE LA VERRIÈRE Heures notées par l’hôtesse, à l’horloge de la réception. Le carnet note les arrivées, pas les départs. Invité Arrivée Inès Jonas Karim Léa
+   floutées : 1 zone(s)
+   interdits visibles : aucun
+
+cpt  (b03 p.3)
+   mots visibles : Votre dossier COMPTEUR DE LA PORTE Heures de sortie, à l’horloge du compteur. Le compteur note les sorties, pas les arrivées. Invité Sortie Inès Jonas Karim Léa
+   floutées : 1 zone(s)
+   interdits visibles : aucun
+
+th01  (a01 p.1)
+   mots visibles : J O U E U R A · A F FA I R E 0 1 Le billet de 23 h 14 Dossier confidentiel : décrivez-le, ne le montrez pas. Le contexte Un tableau disparaît de la chambre 217 de l’hôtel des Trois Marches. Sur la moquette, un billet de contrôle froissé,
+   floutées : 0 zone(s)
+   interdits visibles : aucun
+
+th02  (b02 p.1)
+   mots visibles : J O U E U R B · A F FA I R E 0 2 La bande effacée Dossier partageable seul : il ne contient que votre moitié des indices. Le contexte La collectionneuse Nora a confié une bande rare à la salle d’écoute de la Maison du Son. Elle était rangée dans la vitrine
+   floutées : 0 zone(s)
+   interdits visibles : aucun
+
+th03  (a03 p.1)
+   mots visibles : J O U E U R A · A F FA I R E 0 3 Le sceau de la verrière Dossier confidentiel : décrivez-le, ne le montrez pas. Le contexte Pendant la réception du gouverneur, une lettre scellée est posée sur la console de la
+   floutées : 0 zone(s)
+   interdits visibles : aucun
