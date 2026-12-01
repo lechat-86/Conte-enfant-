@@ -37,3 +37,15 @@ Chaque affaire = 1 feuille : dossier A au recto (page de droite), dossier B au v
 ## Ajouter une affaire
 
 Ajouter ses données dans `data.py`, ses modèles `aNN_brief / aNN_annexe / aNN_A / aNN_B / corrige_NN / test_NN` dans `src/templates`, les déclarer dans `PAGES` (`build.py`), puis un bloc de vérification dans `verifier.py`.
+
+## Version numérique V2.1 (deux téléphones)
+
+`sorties_num/` : `00_Commencer_ici.pdf` + 3 dossiers d'affaire (Joueur A, Joueur B, Solution) + `Chambre217_V2.1_numerique.zip`.
+
+```bash
+cd src
+python3 build_num.py                          # génère les 10 PDF + le ZIP
+python3 ../verification/test_numerique.py     # format, lisibilité, absence de spoilers
+```
+
+Sources : `src/templates_num/` (textes), `src/style_num.css` (format 80 mm, texte 13 pt, pages « paysage » pour plan et frises), `src/build_num.py`. Les énigmes viennent toujours de `src/data.py`.

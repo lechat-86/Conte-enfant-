@@ -1,0 +1,11 @@
+<section class="paysage">
+<h2>La frise de la soirée (heure de la réception)</h2>
+<p class="conseil">Pincez pour zoomer, ou tournez le téléphone. Une case = une minute. Pour écrire : utilisez un crayon sur une copie imprimée, ou le bloc de notes de la page suivante.</p>
+{% set debut = 21*60+45 %}
+<table class="frise">
+  <tr><th></th>{% for g in range(7) %}{% set m = debut + g*5 %}<th colspan="5">{{ m//60 }}:{{ '%02d' % (m%60) }}</th>{% endfor %}</tr>
+  {% for nom in A03.invites %}<tr><td class="n">{{ nom }}</td>{% for i in range(35) %}<td class="{{ 'five' if i%5==0 else '' }}"></td>{% endfor %}</tr>{% endfor %}
+  <tr><td class="n">Présents</td>{% for i in range(35) %}<td class="{{ 'five' if i%5==0 else '' }}"></td>{% endfor %}</tr>
+  <tr><td class="n">Fenêtre du vol</td>{% for i in range(35) %}<td class="{{ 'five' if i%5==0 else '' }}"></td>{% endfor %}</tr>
+</table>
+</section>

@@ -1,0 +1,16 @@
+<h2>Le contexte</h2>
+<p>Un tableau disparaît de la chambre 217 de l’hôtel des Trois Marches. Sur la moquette, un billet de contrôle froissé, tamponné « 23 h 14 » : le voleur l’a perdu en sortant. Le tampon prouve qu’à cette minute précise, quelqu’un se trouvait au deuxième étage.</p>
+<p>Cinq membres du personnel de nuit étaient en service. Le lendemain matin, chacun a donné son alibi pour 23 h 14.</p>
+<h3>Ce que vous savez tous les deux</h3>
+<ul>
+  <li>À 23 h 14, <b>une seule personne</b> se trouvait à l’étage : le voleur.</li>
+  <li>Les quatre autres étaient ailleurs : au bar, en cuisine, à la lingerie ou à la réception.</li>
+  <li>Le voleur est l’un des cinq membres du personnel.</li>
+  <li><b>Les innocents disent la vérité.</b> Le voleur peut mentir.</li>
+</ul>
+<h3>Votre mission</h3>
+<p>Désigner le voleur en <b>vérifiant les alibis</b> : lesquels tiennent, lesquels s’effondrent, lesquels sont garantis par la logique elle-même.</p>
+<h2>Le personnel de nuit</h2>
+<table class="t"><tr><th>Nom</th><th>Fonction</th></tr>
+{% for nom, f in A01.suspects %}<tr><td class="k">{{ nom }}</td><td>{{ f }}</td></tr>{% endfor %}</table>
+<p class="small">Cinq lieux possibles à 23 h 14 : le <b>bar</b>, la <b>cuisine</b>, la <b>lingerie</b>, la <b>réception</b> et l’<b>étage</b>.</p>

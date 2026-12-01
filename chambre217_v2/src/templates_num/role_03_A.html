@@ -1,0 +1,11 @@
+<h2>Votre dossier</h2>
+<h3>Carnet d’accueil de la verrière</h3>
+<p class="small">Heures notées par l’hôtesse, à <b>l’horloge de la réception</b>. Le carnet note les arrivées, pas les départs.</p>
+<table class="t"><tr><th>Invité</th><th>Arrivée</th></tr>
+{% for g in A03.invites %}<tr><td class="k">{{ g }}</td><td>{{ hm(A03.arrivees_imprimees[g]) }}</td></tr>{% endfor %}</table>
+<h3>Clichés du photographe</h3>
+<p class="small">Heures affichées par <b>l’appareil photo</b>.</p>
+<table class="t"><tr><th>Cliché · heure appareil</th><th>On voit</th></tr>
+<tr><td class="k">Cliché 1<br>{{ hm(A03.photo1_imprimee) }}</td><td>La lettre scellée est sur la console, sceau intact.</td></tr>
+<tr><td class="k">Cliché 2<br>{{ hm(A03.photo2_imprimee) }}</td><td>La console est vide.</td></tr></table>
+<div class="box"><h3>À vous de jouer</h3><p>Décrivez ces éléments à votre partenaire. Vous ne savez ni quand les invités sont partis, ni de combien l’appareil s’écarte de la réception.</p></div>

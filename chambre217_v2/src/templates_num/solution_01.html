@@ -1,0 +1,17 @@
+<div class="box plain"><h3>Spoiler</h3><p>Ne lisez ceci qu’après votre verdict.</p></div>
+<p class="verdict">Le voleur est {{ A01.coupable }}.</p>
+<p class="mute small">Mécanique : alibi à vérifier</p>
+<div class="box"><h3><span class="tag fill">A</span> Élément décisif</h3><p>Bastien et Clara <b>se couvrent mutuellement</b> : chacun dit être en cuisine avec l’autre.</p></div>
+<div class="box plain"><h3><span class="tag">B</span> Éléments décisifs</h3><p>Le barman a servi <b>Agathe</b> à 23 h 14. La caméra de la réception montre <b>Élodie</b> à son poste.</p></div>
+<h2>Le raisonnement</h2>
+<div class="step"><span class="n">1</span><div class="b">Le billet prouve qu’<b>une seule</b> personne était à l’étage. Les quatre autres sont innocentes, donc <b>leurs déclarations sont vraies</b>.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Bastien et Clara sont hors de cause.</b> Si l’un des deux était le voleur, l’autre, innocent donc sincère, le placerait en cuisine à 23 h 14 — or le voleur était à l’étage. Contradiction. L’alibi croisé, qui paraît louche, est en réalité le plus solide.</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>Agathe et Élodie sont vérifiées.</b> Le barman a servi Agathe en personne à 23 h 14 ; la caméra montre Élodie à la réception de 23 h 10 à 23 h 20. Ni l’une ni l’autre n’était à l’étage.</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Il reste Dorian.</b> Il affirme être seul à la lingerie, et rien ne peut le confirmer ni le démentir (ni caméra, ni badge, ni témoin). Les quatre autres étant hors de cause, il est le seul à pouvoir se trouver à l’étage.</div></div>
+<h2>Pourquoi pas les autres ?</h2>
+<table class="t"><tr><th>Suspect</th><th>Écarté grâce à…</th><th class="c">Dossier</th></tr>
+<tr><td class="k">Agathe</td><td>Le barman la reconnaît au bar.</td><td class="c">B</td></tr>
+<tr><td class="k">Élodie</td><td>Caméra de la réception.</td><td class="c">B</td></tr>
+<tr><td class="k">Bastien</td><td>Clara, innocente, le place en cuisine.</td><td class="c">A</td></tr>
+<tr><td class="k">Clara</td><td>Bastien, innocent, la place en cuisine.</td><td class="c">A</td></tr></table>
+<div class="box"><h3>Vérification d’unicité</h3><p class="small">Dossier A seul : restent Agathe, Dorian, Élodie. Dossier B seul : restent Bastien, Clara, Dorian. Réunis : Dorian seul (toutes les situations possibles ont été énumérées par programme).</p></div>

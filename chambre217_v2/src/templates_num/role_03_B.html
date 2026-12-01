@@ -1,0 +1,10 @@
+<h2>Votre dossier</h2>
+<h3>Compteur de la porte</h3>
+<p class="small">Heures de sortie, à <b>l’horloge du compteur</b>. Le compteur note les sorties, pas les arrivées.</p>
+<table class="t"><tr><th>Invité</th><th>Sortie</th></tr>
+{% for g in A03.invites %}<tr><td class="k">{{ g }}</td><td>{{ hm(A03.departs_imprimes[g]) }}</td></tr>{% endfor %}</table>
+<h3>Étalonnages</h3>
+<table class="t">
+<tr><td class="k">Appareil photo</td><td>Sur un cliché d’étalonnage, l’appareil affichait {{ hm(A03.etalonnage_photo[0]) }} pendant que l’horloge de la réception affichait {{ hm(A03.etalonnage_photo[1]) }}.</td></tr>
+<tr><td class="k">Compteur de la porte</td><td>Quand l’horloge de la réception affichait {{ hm(A03.etalonnage_porte[1]) }}, le compteur affichait {{ hm(A03.etalonnage_porte[0]) }}.</td></tr></table>
+<div class="box"><h3>À vous de jouer</h3><p>Décrivez ces relevés à votre partenaire. Vous ne savez ni quand les invités sont arrivés, ni quand ont été pris les clichés.</p></div>

@@ -1,0 +1,99 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solution · Affaire 03 — Le sceau de la verrière</title><style>/* CHAMBRE 217 — V2.1 numérique : PDF lisibles sur iPhone (pages étroites, texte large, figures vectorielles zoomables).
+   Page portrait 80 x 170 mm : l'iPhone l'affiche à ~80 % -> texte de 13 pt rendu ~ 11 pt. */
+@page { size: 80mm 170mm; margin: 6mm 5.5mm 11mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: "Inter", sans-serif; font-size: 8pt; color: #666; } }
+@page paysage { size: 170mm 130mm; margin: 6mm 6mm 10mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: "Inter", sans-serif; font-size: 8pt; color: #666; } }
+:root { --ink: #16181d; --mute: #565b66; --line: #cfd2d8; --tint: #f1f2f5; --acc: #16181d; --accsoft: #e6e8ee;
+  --serif: "Bitstream Charter", "Charter", "Liberation Serif", Georgia, serif; --sans: "Inter", "Liberation Sans", Arial, sans-serif; }
+body.A { --acc: #1f4fd8; --accsoft: #e4ebfc; }
+body.B { --acc: #b4470c; --accsoft: #fbeadf; }
+body.S { --acc: #7a1f2b; --accsoft: #f6e4e7; }
+body.C { --acc: #16181d; --accsoft: #e6e8ee; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: var(--sans); font-size: 13pt; line-height: 1.42; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bandeau { background: var(--acc); color: #fff; margin: 0 0 4mm; padding: 3.6mm 3.6mm 3.2mm; border-radius: 1.8mm; }
+.bandeau .role { font-size: 8.6pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .92; }
+.bandeau .titre { font-family: var(--serif); font-size: 21pt; font-weight: 700; line-height: 1.1; margin-top: 1mm; }
+.bandeau .sous { font-size: 9.6pt; margin-top: 1.4mm; opacity: .95; }
+h1 { font-family: var(--serif); font-size: 21pt; line-height: 1.1; margin: 0 0 3mm; }
+h2 { font-size: 14.5pt; margin: 6mm 0 2mm; color: var(--acc); break-after: avoid; }
+h3 { font-size: 9.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 4mm 0 1.2mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1.6mm; }
+.mute { color: var(--mute); } .small { font-size: 10.6pt; } .cit { font-family: var(--serif); font-style: italic; }
+table.t { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 12.2pt; }
+table.t tr { break-inside: avoid; }
+table.t th { background: var(--acc); color: #fff; text-align: left; font-size: 9.6pt; letter-spacing: .04em; padding: 1.8mm 2.2mm; }
+table.t td { padding: 2.2mm 2.2mm; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.t tr:nth-child(even) td { background: var(--tint); }
+table.t td.k { font-weight: 700; white-space: nowrap; }
+table.t td.c, table.t th.c { text-align: center; }
+.box { background: var(--accsoft); border-left: 1.6mm solid var(--acc); padding: 3mm 3.4mm; margin: 3.5mm 0; border-radius: 0 1.6mm 1.6mm 0; break-inside: avoid; }
+.box h3 { margin-top: 0; color: var(--acc); } .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.box.plain { background: #fff; border: 1.2px solid var(--acc); border-left-width: 1.6mm; }
+.step { display: flex; gap: 2.6mm; margin: 0 0 3mm; break-inside: avoid; }
+.step .n { flex: 0 0 7.2mm; height: 7.2mm; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 700; font-size: 10pt; display: inline-flex; align-items: center; justify-content: center; margin-top: .3mm; }
+.step .b { flex: 1; }
+.tag { display: inline-block; font-size: 8.6pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .5mm 1.8mm; border: 1.2px solid var(--acc); color: var(--acc); border-radius: 1mm; margin-right: 1.4mm; }
+.tag.fill { background: var(--acc); color: #fff; }
+.verdict { font-family: var(--serif); font-size: 21pt; font-weight: 700; line-height: 1.12; margin: 0 0 2mm; color: var(--acc); }
+.pagebreak { break-before: page; }
+.fig { text-align: center; } .fig svg { width: 100%; height: auto; }
+section.paysage { page: paysage; break-before: page; }
+section.paysage .fig svg { width: auto; max-width: 100%; height: 82mm; }
+dl.voc dt { font-weight: 700; margin-top: 2.4mm; } dl.voc dd { margin: 0 0 1mm; color: var(--ink); }
+dl.voc { margin: 0 0 3mm; }
+section.paysage h2 { margin-top: 0; font-size: 13pt; } section.paysage .conseil { font-size: 9.6pt; color: var(--mute); margin: 0 0 2mm; }
+section.paysage table.t { font-size: 10.5pt; } section.paysage table.t td, section.paysage table.t th { padding: 1.6mm 2.2mm; }
+table.frise { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.frise td { width: 3.6mm; height: 8.6mm; border: 1px solid #9aa0ac; padding: 0; }
+table.frise td.five { border-left: 1.8px solid var(--ink); }
+table.frise td.n { width: 24mm; border: 0; border-bottom: 1px solid #cfd2d8; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+table.frise th { font-size: 8pt; text-align: left; padding: 0 0 1mm; font-weight: 700; border: 0; }
+pre.note { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 10.4pt; line-height: 1.45; background: var(--tint); border: 1px solid var(--line); border-radius: 1.6mm; padding: 3mm; white-space: pre-wrap; margin: 1.5mm 0 3mm; break-inside: avoid; }
+.foot-note { font-size: 9.4pt; color: var(--mute); }
+</style></head><body class="S"><div class="bandeau"><div class="role">Solution · Affaire 03</div><div class="titre">Le sceau de la verrière</div><div class="sous">À ouvrir après le verdict. Ne pas partager avant.</div></div><div class="box plain"><h3>Spoiler</h3><p>Ne lisez ceci qu’après votre verdict.</p></div>
+<p class="verdict">Le voleur est Jonas.</p>
+<p class="mute small">Mécanique : chronologie à reconstituer</p>
+<div class="box"><h3><span class="tag fill">A</span> Éléments décisifs</h3><p>Les arrivées (heure de la réception) et les deux clichés (heure de l’appareil).</p></div>
+<div class="box plain"><h3><span class="tag">B</span> Éléments décisifs</h3><p>Les sorties (heure du compteur) et les <b>deux étalonnages</b> : l’appareil retarde de 4 min, le compteur avance de 4 min.</p></div>
+<h2>Le raisonnement</h2>
+<div class="step"><span class="n">1</span><div class="b"><b>Fenêtre du vol.</b> Appareil = réception − 4 min. Cliché 1 à 21 h 51 → <b>21 h 55</b> (lettre là). Cliché 2 à 22 h 02 → <b>22 h 06</b> (lettre partie).</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Départs ramenés à la réception.</b> Compteur = réception + 4 min : on retranche 4 minutes.</div></div>
+<table class="t"><tr><th>Invité</th><th class="c">Arrivée</th><th class="c">Compteur</th><th class="c">Sortie réelle</th></tr>
+<tr><td class="k">Inès</td><td class="c">21 h 50</td><td class="c">22 h 02</td><td class="c"><b>21 h 58</b></td></tr><tr><td class="k">Jonas</td><td class="c">21 h 54</td><td class="c">22 h 07</td><td class="c"><b>22 h 03</b></td></tr><tr><td class="k">Karim</td><td class="c">22 h 01</td><td class="c">22 h 16</td><td class="c"><b>22 h 12</b></td></tr><tr><td class="k">Léa</td><td class="c">22 h 03</td><td class="c">22 h 13</td><td class="c"><b>22 h 09</b></td></tr></table>
+<div class="step"><span class="n">3</span><div class="b"><b>Qui est seul, et quand ?</b> (frise page suivante)</div></div>
+<ul>
+<li><b>Inès</b> est seule de 21 h 50 à 21 h 53 — <i>avant</i> le cliché 1 : la lettre est encore là.</li>
+<li><b>Karim</b> est seul de 22 h 09 à 22 h 11 — <i>après</i> le cliché 2 : la lettre est déjà partie.</li>
+<li><b>Léa</b> n’est jamais seule.</li>
+<li><b>Jonas</b> est seul de 21 h 58 à 22 h 00, <b>entre les deux clichés</b> : c’est le voleur.</li></ul>
+<div class="box"><h3>Les pièges</h3><p class="small">Sans aucun décalage, on accuse Inès. Si l’on corrige l’appareil mais pas le compteur, ou l’inverse, personne n’est seul au bon moment (ou deux invités le sont). Les quatre conventions d’arrondi donnent le même résultat.</p></div>
+<section class="paysage">
+<h2>La chronologie</h2>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="156mm" font-family="Inter, 'Liberation Sans', sans-serif"><rect x="243.28571428571428" y="26" width="221.57142857142856" height="134" fill="#ddd9d0" opacity="0.75"/><line x1="243.28571428571428" y1="20" x2="243.28571428571428" y2="162" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="464.85714285714283" y1="20" x2="464.85714285714283" y2="162" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="243.28571428571428" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b1b1b">21 h 55 · lettre là</text><text x="464.85714285714283" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b1b1b">22 h 06 · lettre partie</text><text x="54" y="47" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Inès</text><line x1="62.0" y1="43" x2="626.0" y2="43" stroke="#e2e0da" stroke-width="1"/><rect x="142.57142857142856" y="36" width="161.14285714285717" height="14" rx="2" fill="#a6a39b"/><rect x="142.57142857142856" y="36" width="20.142857142857167" height="14" fill="#1b1b1b"/><rect x="162.71428571428572" y="36" width="20.14285714285714" height="14" fill="#1b1b1b"/><rect x="182.85714285714286" y="36" width="20.14285714285714" height="14" fill="#1b1b1b"/><rect x="203.0" y="36" width="20.14285714285714" height="14" fill="#1b1b1b"/><text x="54" y="77" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Jonas</text><line x1="62.0" y1="73" x2="626.0" y2="73" stroke="#e2e0da" stroke-width="1"/><rect x="223.14285714285714" y="66" width="181.2857142857143" height="14" rx="2" fill="#a6a39b"/><rect x="303.7142857142857" y="66" width="20.14285714285711" height="14" fill="#1b1b1b"/><rect x="323.85714285714283" y="66" width="20.142857142857167" height="14" fill="#1b1b1b"/><rect x="344.0" y="66" width="20.142857142857167" height="14" fill="#1b1b1b"/><text x="54" y="107" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Karim</text><line x1="62.0" y1="103" x2="626.0" y2="103" stroke="#e2e0da" stroke-width="1"/><rect x="364.14285714285717" y="96" width="221.5714285714285" height="14" rx="2" fill="#a6a39b"/><rect x="525.2857142857142" y="96" width="20.142857142857224" height="14" fill="#1b1b1b"/><rect x="545.4285714285714" y="96" width="20.14285714285711" height="14" fill="#1b1b1b"/><rect x="565.5714285714286" y="96" width="20.14285714285711" height="14" fill="#1b1b1b"/><text x="54" y="137" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Léa</text><line x1="62.0" y1="133" x2="626.0" y2="133" stroke="#e2e0da" stroke-width="1"/><rect x="404.42857142857144" y="126" width="120.85714285714278" height="14" rx="2" fill="#a6a39b"/><line x1="62.0" y1="168" x2="62.0" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="102.28571428571428" y1="168" x2="102.28571428571428" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="102.28571428571428" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">21:48</text><line x1="142.57142857142856" y1="168" x2="142.57142857142856" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="182.85714285714286" y1="168" x2="182.85714285714286" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="182.85714285714286" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">21:52</text><line x1="223.14285714285714" y1="168" x2="223.14285714285714" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="263.42857142857144" y1="168" x2="263.42857142857144" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="263.42857142857144" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">21:56</text><line x1="303.7142857142857" y1="168" x2="303.7142857142857" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="344.0" y1="168" x2="344.0" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="344.0" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:00</text><line x1="384.2857142857143" y1="168" x2="384.2857142857143" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="424.57142857142856" y1="168" x2="424.57142857142856" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="424.57142857142856" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:04</text><line x1="464.85714285714283" y1="168" x2="464.85714285714283" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="505.14285714285717" y1="168" x2="505.14285714285717" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="505.14285714285717" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:08</text><line x1="545.4285714285714" y1="168" x2="545.4285714285714" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="585.7142857142857" y1="168" x2="585.7142857142857" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="585.7142857142857" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:12</text><line x1="626.0" y1="168" x2="626.0" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="62.0" y1="168" x2="626.0" y2="168" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+<p class="conseil">Pincez pour zoomer. Barre grise : présence ; barre noire : seul dans la verrière ; zone grise : entre les deux clichés.</p>
+</section><h2>Fiche de test</h2>
+<p class="small">Copiez ce bloc dans l’appli Notes et complétez-le (une fiche par affaire).</p>
+<pre class="note">FICHE DE TEST — AFFAIRE 03 · Le sceau de la verrière
+Duo (initiales) : 
+Rôles : A = … / B = …
+Mode : 2 téléphones / 1 téléphone (tour à tour)
+Durée avant l'accusation (min) : 
+Coupable désigné : 
+Juste ? oui / non — essais : 
+Élément décisif cité par A : 
+Élément décisif cité par B : 
+Sans l'autre, conclure ? (1 = impossible, 5 = facile)
+A : 
+B : 
+Difficulté : trop facile / juste / trop dure
+Plaisir (1 à 5) : 
+Où avez-vous bloqué ?
+règle / indice ambigu / vocabulaire / plan ou tableaux / lecture sur téléphone / se faire comprendre
+Phrase ou mot qui a fait hésiter : 
+Sens des décalages d'horloge compris du premier coup ? Frise utilisée : 
+Avez-vous accusé quelqu'un à tort ? Qui, pourquoi : 
+Envie de jouer la suite ? oui / non — pourquoi : </pre></body></html>

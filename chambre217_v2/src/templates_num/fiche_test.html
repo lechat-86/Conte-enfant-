@@ -1,0 +1,21 @@
+<h2>Fiche de test</h2>
+<p class="small">Copiez ce bloc dans l’appli Notes et complétez-le (une fiche par affaire).</p>
+<pre class="note">FICHE DE TEST — AFFAIRE {{ num }} · {{ titre }}
+Duo (initiales) : 
+Rôles : A = … / B = …
+Mode : 2 téléphones / 1 téléphone (tour à tour)
+Durée avant l'accusation (min) : 
+Coupable désigné : 
+Juste ? oui / non — essais : 
+Élément décisif cité par A : 
+Élément décisif cité par B : 
+Sans l'autre, conclure ? (1 = impossible, 5 = facile)
+A : 
+B : 
+Difficulté : trop facile / juste / trop dure
+Plaisir (1 à 5) : 
+Où avez-vous bloqué ?
+règle / indice ambigu / vocabulaire / plan ou tableaux / lecture sur téléphone / se faire comprendre
+Phrase ou mot qui a fait hésiter : 
+{% for q in specifiques %}{{ q }} : 
+{% endfor %}Envie de jouer la suite ? oui / non — pourquoi : </pre>

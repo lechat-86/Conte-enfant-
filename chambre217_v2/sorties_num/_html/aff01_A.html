@@ -1,0 +1,96 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Joueur A · Affaire 01 — Le billet de 23 h 14</title><style>/* CHAMBRE 217 — V2.1 numérique : PDF lisibles sur iPhone (pages étroites, texte large, figures vectorielles zoomables).
+   Page portrait 80 x 170 mm : l'iPhone l'affiche à ~80 % -> texte de 13 pt rendu ~ 11 pt. */
+@page { size: 80mm 170mm; margin: 6mm 5.5mm 11mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: "Inter", sans-serif; font-size: 8pt; color: #666; } }
+@page paysage { size: 170mm 130mm; margin: 6mm 6mm 10mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: "Inter", sans-serif; font-size: 8pt; color: #666; } }
+:root { --ink: #16181d; --mute: #565b66; --line: #cfd2d8; --tint: #f1f2f5; --acc: #16181d; --accsoft: #e6e8ee;
+  --serif: "Bitstream Charter", "Charter", "Liberation Serif", Georgia, serif; --sans: "Inter", "Liberation Sans", Arial, sans-serif; }
+body.A { --acc: #1f4fd8; --accsoft: #e4ebfc; }
+body.B { --acc: #b4470c; --accsoft: #fbeadf; }
+body.S { --acc: #7a1f2b; --accsoft: #f6e4e7; }
+body.C { --acc: #16181d; --accsoft: #e6e8ee; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: var(--sans); font-size: 13pt; line-height: 1.42; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bandeau { background: var(--acc); color: #fff; margin: 0 0 4mm; padding: 3.6mm 3.6mm 3.2mm; border-radius: 1.8mm; }
+.bandeau .role { font-size: 8.6pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .92; }
+.bandeau .titre { font-family: var(--serif); font-size: 21pt; font-weight: 700; line-height: 1.1; margin-top: 1mm; }
+.bandeau .sous { font-size: 9.6pt; margin-top: 1.4mm; opacity: .95; }
+h1 { font-family: var(--serif); font-size: 21pt; line-height: 1.1; margin: 0 0 3mm; }
+h2 { font-size: 14.5pt; margin: 6mm 0 2mm; color: var(--acc); break-after: avoid; }
+h3 { font-size: 9.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 4mm 0 1.2mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1.6mm; }
+.mute { color: var(--mute); } .small { font-size: 10.6pt; } .cit { font-family: var(--serif); font-style: italic; }
+table.t { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 12.2pt; }
+table.t tr { break-inside: avoid; }
+table.t th { background: var(--acc); color: #fff; text-align: left; font-size: 9.6pt; letter-spacing: .04em; padding: 1.8mm 2.2mm; }
+table.t td { padding: 2.2mm 2.2mm; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.t tr:nth-child(even) td { background: var(--tint); }
+table.t td.k { font-weight: 700; white-space: nowrap; }
+table.t td.c, table.t th.c { text-align: center; }
+.box { background: var(--accsoft); border-left: 1.6mm solid var(--acc); padding: 3mm 3.4mm; margin: 3.5mm 0; border-radius: 0 1.6mm 1.6mm 0; break-inside: avoid; }
+.box h3 { margin-top: 0; color: var(--acc); } .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.box.plain { background: #fff; border: 1.2px solid var(--acc); border-left-width: 1.6mm; }
+.step { display: flex; gap: 2.6mm; margin: 0 0 3mm; break-inside: avoid; }
+.step .n { flex: 0 0 7.2mm; height: 7.2mm; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 700; font-size: 10pt; display: inline-flex; align-items: center; justify-content: center; margin-top: .3mm; }
+.step .b { flex: 1; }
+.tag { display: inline-block; font-size: 8.6pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .5mm 1.8mm; border: 1.2px solid var(--acc); color: var(--acc); border-radius: 1mm; margin-right: 1.4mm; }
+.tag.fill { background: var(--acc); color: #fff; }
+.verdict { font-family: var(--serif); font-size: 21pt; font-weight: 700; line-height: 1.12; margin: 0 0 2mm; color: var(--acc); }
+.pagebreak { break-before: page; }
+.fig { text-align: center; } .fig svg { width: 100%; height: auto; }
+section.paysage { page: paysage; break-before: page; }
+section.paysage .fig svg { width: auto; max-width: 100%; height: 82mm; }
+dl.voc dt { font-weight: 700; margin-top: 2.4mm; } dl.voc dd { margin: 0 0 1mm; color: var(--ink); }
+dl.voc { margin: 0 0 3mm; }
+section.paysage h2 { margin-top: 0; font-size: 13pt; } section.paysage .conseil { font-size: 9.6pt; color: var(--mute); margin: 0 0 2mm; }
+section.paysage table.t { font-size: 10.5pt; } section.paysage table.t td, section.paysage table.t th { padding: 1.6mm 2.2mm; }
+table.frise { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.frise td { width: 3.6mm; height: 8.6mm; border: 1px solid #9aa0ac; padding: 0; }
+table.frise td.five { border-left: 1.8px solid var(--ink); }
+table.frise td.n { width: 24mm; border: 0; border-bottom: 1px solid #cfd2d8; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+table.frise th { font-size: 8pt; text-align: left; padding: 0 0 1mm; font-weight: 700; border: 0; }
+pre.note { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 10.4pt; line-height: 1.45; background: var(--tint); border: 1px solid var(--line); border-radius: 1.6mm; padding: 3mm; white-space: pre-wrap; margin: 1.5mm 0 3mm; break-inside: avoid; }
+.foot-note { font-size: 9.4pt; color: var(--mute); }
+</style></head><body class="A"><div class="bandeau"><div class="role">Joueur A · Affaire 01</div><div class="titre">Le billet de 23 h 14</div><div class="sous">Dossier confidentiel : décrivez-le, ne le montrez pas.</div></div><h2>Le contexte</h2>
+<p>Un tableau disparaît de la chambre 217 de l’hôtel des Trois Marches. Sur la moquette, un billet de contrôle froissé, tamponné « 23 h 14 » : le voleur l’a perdu en sortant. Le tampon prouve qu’à cette minute précise, quelqu’un se trouvait au deuxième étage.</p>
+<p>Cinq membres du personnel de nuit étaient en service. Le lendemain matin, chacun a donné son alibi pour 23 h 14.</p>
+<h3>Ce que vous savez tous les deux</h3>
+<ul>
+  <li>À 23 h 14, <b>une seule personne</b> se trouvait à l’étage : le voleur.</li>
+  <li>Les quatre autres étaient ailleurs : au bar, en cuisine, à la lingerie ou à la réception.</li>
+  <li>Le voleur est l’un des cinq membres du personnel.</li>
+  <li><b>Les innocents disent la vérité.</b> Le voleur peut mentir.</li>
+</ul>
+<h3>Votre mission</h3>
+<p>Désigner le voleur en <b>vérifiant les alibis</b> : lesquels tiennent, lesquels s’effondrent, lesquels sont garantis par la logique elle-même.</p>
+<h2>Le personnel de nuit</h2>
+<table class="t"><tr><th>Nom</th><th>Fonction</th></tr>
+<tr><td class="k">Agathe</td><td>serveuse au bar</td></tr><tr><td class="k">Bastien</td><td>cuisinier</td></tr><tr><td class="k">Clara</td><td>commis de cuisine</td></tr><tr><td class="k">Dorian</td><td>valet de chambre</td></tr><tr><td class="k">Élodie</td><td>réceptionniste</td></tr></table>
+<p class="small">Cinq lieux possibles à 23 h 14 : le <b>bar</b>, la <b>cuisine</b>, la <b>lingerie</b>, la <b>réception</b> et l’<b>étage</b>.</p><h2>Votre dossier : les déclarations</h2>
+<p>Recueillies séparément par la police. Chacun a été interrogé seul, sans connaître ce que disaient les autres.</p>
+<table class="t"><tr><th>Nom</th><th>Déclaration pour 23 h 14</th></tr>
+<tr><td class="k">Agathe</td><td class="cit">« J’étais au bar, seule au comptoir. »</td></tr><tr><td class="k">Bastien</td><td class="cit">« J’étais en cuisine avec Clara. »</td></tr><tr><td class="k">Clara</td><td class="cit">« J’étais en cuisine avec Bastien. »</td></tr><tr><td class="k">Dorian</td><td class="cit">« J’étais à la lingerie, seul. »</td></tr><tr><td class="k">Élodie</td><td class="cit">« J’étais à la réception, à mon poste. »</td></tr></table>
+<div class="box"><h3>À vous de jouer</h3><p>Décrivez ces déclarations à votre partenaire, puis réfléchissez à ce qu’elles impliquent <i>entre elles</i>.</p></div><h2>Règles communes</h2>
+<ul>
+  <li><b>Deux dossiers, une vérité.</b> Vous détenez une moitié des indices, votre partenaire l’autre. Chaque dossier contient une preuve sans laquelle on ne peut pas conclure.</li>
+  <li><b>Décrivez, ne transférez pas.</b> Dites tout ce que contient votre dossier — à voix haute, au téléphone ou en visio — mais ne l’envoyez pas et ne le montrez pas à l’écran.</li>
+  <li><b>Un coupable, un seul, qui agit seul.</b></li>
+  <li><b>Tout ce qu’affirment les dossiers est exact</b> : registres, plans, relevés, mesures, témoignages techniques.</li>
+  <li><b>Les innocents ne mentent jamais.</b> Seul le coupable peut mentir dans sa déclaration.</li>
+  <li><b>Tout est dans les dossiers.</b> Aucune connaissance extérieure n’est nécessaire, rien n’est caché dans la mise en page.</li>
+  <li><b>Horaires à la minute.</b> « De 21 h 50 à 21 h 58 » : présent à 21 h 50, plus présent à 21 h 58.</li>
+</ul>
+<div class="box"><h3>Le verdict</h3><p>Accusez à deux : <b>un nom</b> et <b>un élément décisif tiré de chaque dossier</b>. Ensuite seulement, l’organisateur ouvre le fichier Solution.</p></div>
+<div class="box plain"><h3>Un seul téléphone ?</h3><p>Mode tour à tour : lisez votre dossier seul(e), fermez-le, racontez-le à voix haute, puis passez le téléphone. Le détail est dans « Commencer ici ».</p></div><h2>Vos notes</h2>
+<p class="small">Pour écrire sur le téléphone : touchez le bloc ci-dessous, <b>copiez-le</b>, ouvrez l’appli <b>Notes</b> et collez-le. Sinon, un crayon et une feuille suffisent.</p><pre class="note">AFFAIRE 01 — QUI ÉTAIT OÙ À 23 H 14 ?
+Agathe : 
+Bastien : 
+Clara : 
+Dorian : 
+Élodie : 
+À l'étage (un seul) : 
+Preuve de A : 
+Preuve de B : </pre></body></html>

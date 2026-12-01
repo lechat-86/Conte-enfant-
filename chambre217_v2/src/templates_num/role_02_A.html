@@ -1,0 +1,16 @@
+<h2>Votre dossier</h2>
+<p>Le plan de la salle d’écoute (page suivante, à zoomer), les cotes du technicien et deux notes.</p>
+<h3>Note sur l’installation</h3>
+<p class="cit">« {{ A02.indices[0].texte }} »</p>
+<h3>Feuille d’émargement</h3>
+<p class="cit">« {{ A02.indices[1].texte }} »</p>
+<h3>Cotes relevées par le technicien</h3>
+<p class="small">Distance de chaque chaise à la vitrine, du centre de la chaise au bord le plus proche de la vitrine.</p>
+<table class="t"><tr><th>Chaise</th><th>Distance à la vitrine</th></tr>
+{% for c, d in dist_vitrine.items() %}<tr><td class="k">{{ c }}</td><td><b>{{ virg(d) }} m</b></td></tr>{% endfor %}</table>
+<div class="box"><h3>À vous de jouer</h3><p>Décrivez le plan à voix haute : où sont la porte, la fenêtre, le pupitre, la vitrine ? Votre partenaire ne le voit pas.</p></div>
+<section class="paysage">
+<h2>Plan de la salle (vue de dessus)</h2>
+<div class="fig">{{ plan_svg(largeur_mm=128) }}</div>
+<p class="conseil">Pincez pour zoomer. Trait épais sur la vitrine : sa porte, côté table. Chaque chaise est dessinée avec son dossier (trait épais côté mur). N = nord.</p>
+</section>

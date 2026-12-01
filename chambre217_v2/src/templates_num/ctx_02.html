@@ -1,0 +1,27 @@
+<h2>Le contexte</h2>
+<p>La collectionneuse Nora a confié une bande rare à la salle d’écoute de la Maison du Son. Elle était rangée dans la vitrine d’archives de la salle. À la fin de la séance de 20 h 30, la bande de Nora s’est révélée remplacée par une bande vierge.</p>
+<p>Six personnes assistaient à la séance, assises autour de la grande table. Les chaises sont vissées au sol. Le technicien, au pupitre, surveillait ses réglages.</p>
+<h3>Ce que vous savez tous les deux</h3>
+<ul>
+  <li>La vitrine s’ouvre à la main, par une porte qui donne <b>du côté de la table</b>. Échanger une bande prend quelques secondes.</li>
+  <li>Une personne assise atteint un objet situé à <b>1,00 m</b> au plus, mesuré depuis le <b>centre de sa chaise</b>.</li>
+  <li>Le coupable est l’un des six participants : six participants, six chaises, une personne par chaise.</li>
+  <li>Qui est assis où ? C’est le cœur de l’enquête.</li>
+</ul>
+<h3>Votre mission</h3>
+<p>Désigner le coupable en <b>recoupant le plan de la salle</b> avec ce que les témoins ont vu.</p>
+<h2>Les six participants</h2>
+<table class="t"><tr><th>Nom</th><th>Profession</th></tr>
+{% for nom, prof in A02.participants %}<tr><td class="k">{{ nom }}</td><td>{{ prof }}</td></tr>{% endfor %}</table>
+<h2>Croquis de la table</h2>
+<div class="fig">{{ croquis_vierge_svg(62) }}</div>
+<p class="small mute">Les numéros servent à vous repérer entre vous. Aucun repère de la salle n’est sur ce croquis.</p>
+<h2>Vocabulaire précis</h2>
+<dl class="voc">
+<dt>En face de</dt><dd>Sur l’autre grand côté de la table, exactement en vis-à-vis (1 face à 4, 2 face à 5, 3 face à 6).</dd>
+<dt>Du même côté</dt><dd>Sur le même grand côté de la table (rangée du haut ou du bas).</dd>
+<dt>Voisin direct</dt><dd>Chaise juste à côté, sur le même grand côté.</dd>
+<dt>Du côté de la fenêtre (ou de la porte)</dt><dd>En direction de la fenêtre (ou de la porte), en suivant la longueur de la table.</dd>
+<dt>La plus proche de la porte</dt><dd>Chaise dont le centre est le plus proche du milieu de la porte.</dd>
+<dt>Dans le dos</dt><dd>Objet directement derrière le dossier de la chaise.</dd>
+</dl>

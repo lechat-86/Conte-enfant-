@@ -1,0 +1,5 @@
+<h2>Votre dossier : les déclarations</h2>
+<p>Recueillies séparément par la police. Chacun a été interrogé seul, sans connaître ce que disaient les autres.</p>
+<table class="t"><tr><th>Nom</th><th>Déclaration pour 23 h 14</th></tr>
+{% for d in A01.declarations %}<tr><td class="k">{{ d.qui }}</td><td class="cit">« {{ d.texte }} »</td></tr>{% endfor %}</table>
+<div class="box"><h3>À vous de jouer</h3><p>Décrivez ces déclarations à votre partenaire, puis réfléchissez à ce qu’elles impliquent <i>entre elles</i>.</p></div>
