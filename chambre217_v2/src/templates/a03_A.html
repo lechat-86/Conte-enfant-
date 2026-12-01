@@ -1,0 +1,27 @@
+<div class="tab A">A</div>
+<p class="eyebrow">Affaire 03 &nbsp;/&nbsp; Dossier A</p>
+<div class="secret">Pour le joueur A seulement</div>
+<h1>{{ A03.titre }}</h1>
+<p class="chapo">Vous détenez le carnet d’accueil de l’hôtesse et les deux clichés du photographe.</p>
+
+<h2>Carnet d’accueil de la verrière</h2>
+<p>Heures notées par l’hôtesse, à <b>l’horloge de la réception</b>. Le carnet note les arrivées ; il ne note pas les départs.</p>
+<table class="t">
+  <tr><th>Invité</th><th>Arrivée dans la verrière</th></tr>
+  {% for g in A03.invites %}
+  <tr><td class="k">{{ g }}</td><td>{{ hm(A03.arrivees_imprimees[g]) }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Clichés du photographe</h2>
+<p>Heures affichées par <b>l’appareil photo</b>.</p>
+<table class="t">
+  <tr><th style="width:28mm">Cliché</th><th style="width:34mm">Heure de l’appareil</th><th>Ce que l’on voit</th></tr>
+  <tr><td class="k">Cliché 1</td><td>{{ hm(A03.photo1_imprimee) }}</td><td>La lettre scellée est sur la console, sceau intact.</td></tr>
+  <tr><td class="k">Cliché 2</td><td>{{ hm(A03.photo2_imprimee) }}</td><td>La console est vide.</td></tr>
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Vous ne savez pas quand les invités sont partis, ni de combien l’appareil s’écarte de l’horloge de la réception. Votre partenaire détient ces informations.</p>
+</div>

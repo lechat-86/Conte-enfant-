@@ -1,0 +1,35 @@
+<p class="eyebrow">Fiche de test · Une par duo et par affaire</p>
+<h1 style="font-size:24pt">Affaire {{ num }} · {{ titre }}</h1>
+<div class="field" style="margin-top:3mm"><span class="lab">Duo (initiales)</span><span class="fill"></span><span class="lab">Date</span><span class="fill" style="max-width:34mm"></span></div>
+<div class="field"><span class="lab">A =</span><span class="fill"></span><span class="lab">B =</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Début</span><span class="fill" style="max-width:20mm"></span><span class="lab">Fin</span><span class="fill" style="max-width:20mm"></span><span class="lab">Durée avant l’accusation (min)</span><span class="fill" style="max-width:22mm"></span></div>
+
+<p class="q">Mise en place</p>
+<p style="margin:0"><span class="cb"></span>Paravent &nbsp; <span class="cb"></span>Tour à tour &nbsp; — Le dispositif a-t-il gêné ou fonctionné ?</p>
+<div class="line s"></div>
+
+<p class="q">Accusation</p>
+<div class="field"><span class="lab">Coupable désigné</span><span class="fill"></span><span class="lab">Essais</span><span class="fill" style="max-width:14mm"></span><span class="cb"></span>juste <span class="cb"></span>faux</div>
+<div class="field"><span class="lab">Élément décisif cité par A</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Élément décisif cité par B</span><span class="fill"></span></div>
+
+<p class="q">Sans l’autre, auriez-vous pu conclure ? <span class="mute" style="font-weight:400">(1 = impossible · 5 = sans problème)</span></p>
+<p style="margin:0">Joueur A <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span> &nbsp;&nbsp; Joueur B <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Difficulté ressentie</p>
+<p style="margin:0"><span class="cb"></span>Trop facile &nbsp; <span class="cb"></span>Juste bien &nbsp; <span class="cb"></span>Trop difficile &nbsp;&nbsp; Plaisir <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Où avez-vous bloqué ?</p>
+<p style="margin:0"><span class="cb"></span>Une règle &nbsp; <span class="cb"></span>Un indice ambigu &nbsp; <span class="cb"></span>Le vocabulaire &nbsp; <span class="cb"></span>Lecture du plan / des tableaux &nbsp; <span class="cb"></span>Se faire comprendre de l’autre &nbsp; <span class="cb"></span>Autre</p>
+
+<p class="q">Quelle phrase, quel mot ou quelle règle vous a fait hésiter ? <span class="mute" style="font-weight:400">(page et ligne)</span></p>
+<div class="line s"></div><div class="line s"></div>
+
+{% for q in specifiques %}
+<p class="q">{{ q }}</p>
+<div class="line s"></div>
+{% endfor %}
+
+<p class="q">Envie de jouer l’affaire suivante ?</p>
+<p style="margin:0"><span class="cb"></span>Oui &nbsp; <span class="cb"></span>Non &nbsp; — Pourquoi ?</p>
+<div class="line s"></div>

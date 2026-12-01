@@ -1,0 +1,25 @@
+<div class="tab B">B</div>
+<p class="eyebrow">Affaire 03 &nbsp;/&nbsp; Dossier B</p>
+<div class="secret">Pour le joueur B seulement</div>
+<h1>{{ A03.titre }}</h1>
+<p class="chapo">Vous détenez le relevé du compteur de la porte et les relevés d’étalonnage des horloges.</p>
+
+<h2>Compteur de la porte de la verrière</h2>
+<p>Heures de sortie, à <b>l’horloge du compteur</b>. Le compteur note les sorties ; il ne note pas les arrivées.</p>
+<table class="t">
+  <tr><th>Invité</th><th>Sortie de la verrière</th></tr>
+  {% for g in A03.invites %}
+  <tr><td class="k">{{ g }}</td><td>{{ hm(A03.departs_imprimes[g]) }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Étalonnages</h2>
+<table class="t">
+  <tr><td class="k" style="width:30mm">Appareil photo</td><td>Sur un cliché d’étalonnage, l’appareil affichait {{ hm(A03.etalonnage_photo[0]) }} pendant que l’horloge de la réception affichait {{ hm(A03.etalonnage_photo[1]) }}.</td></tr>
+  <tr><td class="k">Compteur de la porte</td><td>Quand l’horloge de la réception affichait {{ hm(A03.etalonnage_porte[1]) }}, le compteur de la porte affichait {{ hm(A03.etalonnage_porte[0]) }}.</td></tr>
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Vous ne savez pas quand les invités sont arrivés, ni quand ont été pris les clichés. Votre partenaire détient ces informations.</p>
+</div>

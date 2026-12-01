@@ -1,0 +1,30 @@
+<p class="eyebrow">Corrigé · Affaire 03</p>
+<p class="verdict">Le voleur est {{ A03.coupable }}.</p>
+<p class="mute" style="margin-bottom:2mm">{{ A03.titre }} · mécanique : chronologie à reconstituer</p>
+
+<div class="cols">
+  <div class="box" style="margin-top:0"><h3><span class="tag A">A</span>Éléments décisifs</h3><p>Les arrivées (heure de la réception) et les deux clichés (heure de l’appareil).</p></div>
+  <div class="box plain" style="margin-top:0"><h3><span class="tag">B</span>Éléments décisifs</h3><p>Les sorties (heure du compteur) et les <b>deux étalonnages</b> : l’appareil retarde de 4 min, le compteur avance de 4 min.</p></div>
+</div>
+
+<div class="step"><span class="n">1</span><div class="b"><b>Fenêtre du vol.</b> Appareil = réception − 4 min : cliché 1 à {{ hm(A03.photo1_imprimee) }} → <b>{{ hm(A03.photo1_R) }}</b> (lettre là) ; cliché 2 à {{ hm(A03.photo2_imprimee) }} → <b>{{ hm(A03.photo2_R) }}</b> (lettre partie).</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Départs ramenés à la réception.</b> Compteur = réception + 4 min : on retranche 4 minutes aux heures du compteur.</div></div>
+<table class="t compact" style="margin-top:0">
+  <tr><th>Invité</th><th class="c">Arrivée (réception)</th><th class="c">Sortie lue (compteur)</th><th class="c">Sortie à l’heure réception</th></tr>
+  {% for g in A03.invites %}
+  <tr><td class="k">{{ g }}</td><td class="c">{{ hm(A03.arrivees_imprimees[g]) }}</td><td class="c">{{ hm(A03.departs_imprimes[g]) }}</td><td class="c"><b>{{ hm(A03.presence_R[g][1]) }}</b></td></tr>
+  {% endfor %}
+</table>
+<div class="step"><span class="n">3</span><div class="b"><b>Qui est seul, et quand ?</b> (barres sombres sur la frise)</div></div>
+<div class="figure" style="margin:0 0 1mm">{{ timeline_svg(142) }}</div>
+<ul class="small" style="margin-bottom:1mm">
+  <li><b>Inès</b> est seule de 21 h 50 à 21 h 53 — <i>avant</i> le cliché 1 : la lettre est encore là.</li>
+  <li><b>Karim</b> est seul de 22 h 09 à 22 h 11 — <i>après</i> le cliché 2 : la lettre est déjà partie.</li>
+  <li><b>Léa</b> n’est jamais seule.</li>
+  <li><b>Jonas</b> est seul de 21 h 58 à 22 h 00, <b>entre les deux clichés</b> : c’est le voleur.</li>
+</ul>
+
+<div class="box" style="margin:1.5mm 0 0;padding:2.6mm 4mm">
+  <h3>Les pièges</h3>
+  <p class="small" style="margin:0">Sans aucun décalage, on accuse <b>Inès</b>. Si l’on corrige l’appareil mais pas le compteur, ou l’inverse, personne n’est seul au bon moment (ou deux invités le sont) : l’affaire se bloque. Les quatre conventions d’arrondi donnent le même résultat. Contrôle : <i>verification/rapport_verification.md</i>.</p>
+</div>

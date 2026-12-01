@@ -1,0 +1,35 @@
+<p class="eyebrow">Affaire 02 · Pour les deux joueurs</p>
+<h1>Participants et vocabulaire</h1>
+
+<div class="cols">
+  <div>
+    <h2 style="margin-top:0">Les six participants</h2>
+    <table class="t compact">
+      <tr><th>Nom</th><th>Profession</th></tr>
+      {% for nom, prof in A02.participants %}
+      <tr><td class="k">{{ nom }}</td><td>{{ prof }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div>
+    <h2 style="margin-top:0">Croquis de la table</h2>
+    <div class="figure" style="margin-top:2mm">{{ croquis_vierge_svg(74) }}</div>
+    <p class="legend">Les numéros servent à vous repérer entre vous. Ni la porte, ni la fenêtre, ni aucun autre repère ne sont sur ce croquis : ils sont sur le plan du dossier A.</p>
+  </div>
+</div>
+
+<h2>Vocabulaire précis</h2>
+<table class="t compact">
+  <tr><td class="k">En face de</td><td>Sur l’autre grand côté de la table, exactement en vis-à-vis (la chaise 1 est en face de la 4, la 2 de la 5, la 3 de la 6).</td></tr>
+  <tr><td class="k">Du même côté</td><td>Sur le même grand côté de la table (la rangée du haut ou celle du bas du croquis).</td></tr>
+  <tr><td class="k">Voisin direct</td><td>Sur la chaise juste à côté, sur le même grand côté de la table.</td></tr>
+  <tr><td class="k">Du côté de la fenêtre (ou de la porte)</td><td>En direction de la fenêtre (ou de la porte), en suivant la longueur de la table.</td></tr>
+  <tr><td class="k">La plus proche de la porte</td><td>La chaise dont le centre est le plus proche du milieu de la porte.</td></tr>
+  <tr><td class="k">Dans le dos</td><td>L’objet se trouve directement derrière le dossier de la chaise.</td></tr>
+</table>
+
+<h2>Qui est où ? (à remplir au crayon)</h2>
+<table class="grid">
+  <tr><th>Chaise</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+  <tr><td class="n">Occupant</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>

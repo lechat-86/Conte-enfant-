@@ -1,0 +1,21 @@
+<div class="tab A">A</div>
+<p class="eyebrow">Affaire 02 &nbsp;/&nbsp; Dossier A</p>
+<div class="secret">Pour le joueur A seulement</div>
+<h1>{{ A02.titre }}</h1>
+<p class="chapo" style="margin-bottom:2mm">Vous détenez le plan de la salle d’écoute, vue de dessus, et deux notes du technicien.</p>
+
+<div class="figure" style="margin:2mm 0 1mm">{{ plan_svg(largeur_mm=172) }}</div>
+
+<p class="legend" style="margin:0 0 3mm">Trait épais sur la vitrine : sa porte, côté table. Chaque chaise est représentée avec son dossier (trait épais côté mur).</p>
+
+<h3 style="margin-top:2mm">Cotes relevées par le technicien · distance de chaque chaise à la vitrine</h3>
+<table class="t compact" style="margin-top:1mm">
+  <tr>{% for c in dist_vitrine %}<th class="c">Chaise {{ c }}</th>{% endfor %}</tr>
+  <tr>{% for c, d in dist_vitrine.items() %}<td class="c"><b>{{ virg(d) }} m</b></td>{% endfor %}</tr>
+</table>
+<p class="legend" style="margin-top:-2mm">Mesurées du centre de la chaise au bord le plus proche de la vitrine.</p>
+
+<div class="cols" style="margin-top:3mm">
+  <div class="box" style="margin:0"><h3>Note sur l’installation</h3><p class="cit" style="margin:0">« {{ A02.indices[0].texte }} »</p></div>
+  <div class="box" style="margin:0"><h3>Feuille d’émargement</h3><p class="cit" style="margin:0">« {{ A02.indices[1].texte }} »</p></div>
+</div>

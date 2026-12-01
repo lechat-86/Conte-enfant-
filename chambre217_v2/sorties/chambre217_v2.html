@@ -1,0 +1,712 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Chambre 217 — Prototype V2</title><style>/* CHAMBRE 217 — V2 — feuille de style d'impression (A4, noir et blanc).
+   Pour un autre format de livre : changer --largeur / --hauteur ci-dessous et @page. */
+@page { size: 210mm 297mm; margin: 0; }
+:root {
+  --largeur: 210mm; --hauteur: 297mm;
+  --ink: #1b1b1b; --mute: #55524c; --line: #bdbab3; --tint: #f0eee9; --tint2: #e4e1da;
+  --serif: "Bitstream Charter", "Charter", "Liberation Serif", Georgia, serif;
+  --sans: "Inter", "Liberation Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: var(--sans); font-size: 11.2pt; line-height: 1.5; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { position: relative; width: var(--largeur); height: var(--hauteur); overflow: hidden; page-break-after: always; break-after: page; padding: 19mm 18mm 26mm 18mm; }
+.page.recto { padding-left: 23mm; padding-right: 17mm; }
+.page.verso { padding-left: 17mm; padding-right: 23mm; }
+
+.eyebrow { font-size: 8.2pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--mute); margin: 0 0 5mm; }
+h1 { font-family: var(--serif); font-weight: 700; font-size: 29pt; line-height: 1.08; margin: 0 0 3.5mm; letter-spacing: -.01em; }
+h1.xl { font-size: 54pt; letter-spacing: -.02em; }
+.chapo { font-size: 11.8pt; color: #3a3935; margin: 0 0 6mm; max-width: 150mm; }
+h2 { font-size: 12.4pt; font-weight: 700; margin: 6.5mm 0 2mm; letter-spacing: .005em; }
+h3 { font-size: 10pt; font-weight: 700; margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
+p { margin: 0 0 2.6mm; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 5mm 0 2mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin: 0 0 1.4mm; }
+.mute { color: var(--mute); }
+.small { font-size: 9pt; }
+.nb { white-space: nowrap; }
+
+/* pied de page */
+.foot { position: absolute; left: 0; right: 0; bottom: 11mm; font-size: 7.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.foot .in { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 2.6mm; }
+.recto .foot { left: 23mm; right: 17mm; } .verso .foot { left: 17mm; right: 23mm; }
+.verso .foot .in { flex-direction: row-reverse; }
+.foot .num { font-size: 9.5pt; color: var(--ink); letter-spacing: .04em; }
+
+/* languette A / B sur le bord extérieur */
+.tab { position: absolute; top: 22mm; width: 9mm; height: 34mm; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17pt; font-family: var(--serif); }
+.recto .tab { right: 0; border-radius: 3mm 0 0 3mm; } .verso .tab { left: 0; border-radius: 0 3mm 3mm 0; }
+.tab.A { background: var(--ink); color: #fff; }
+.tab.B { background: #fff; color: var(--ink); border: 1.6px solid var(--ink); }
+.recto .tab.B { border-right: 0; } .verso .tab.B { border-left: 0; }
+.badge { display: inline-flex; align-items: center; justify-content: center; width: 11mm; height: 11mm; border-radius: 50%; font-family: var(--serif); font-weight: 800; font-size: 16pt; vertical-align: middle; margin-right: 3mm; }
+.badge.A { background: var(--ink); color: #fff; } .badge.B { background: #fff; color: var(--ink); border: 1.8px solid var(--ink); }
+.secret { display: inline-block; border: 1.4px solid var(--ink); border-radius: 1.2mm; padding: .7mm 2.4mm; font-size: 7.8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4mm; }
+
+/* tableaux */
+table.t { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 10.6pt; }
+table.t th { background: #232323; color: #fff; text-align: left; font-weight: 600; font-size: 8.8pt; letter-spacing: .04em; padding: 2.1mm 3mm; }
+table.t td { padding: 2.5mm 3mm; vertical-align: top; border-bottom: 1px solid #e7e4de; }
+table.t tr:nth-child(even) td { background: var(--tint); }
+table.t td.k { font-weight: 700; white-space: nowrap; }
+table.t.compact td { padding: 1.7mm 3mm; }
+table.t td.c, table.t th.c { text-align: center; }
+
+/* encadrés */
+.box { background: var(--tint); border-left: 1.2mm solid var(--ink); padding: 3.6mm 4.5mm; margin: 4mm 0; border-radius: 0 1.5mm 1.5mm 0; }
+.box.plain { background: #fff; border: 1.2px solid var(--ink); border-left-width: 1.2mm; }
+.box h2, .box h3 { margin-top: 0; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.cols { display: flex; gap: 6mm; } .cols > div { flex: 1; }
+.cols.g3 > div { flex: 1; }
+
+/* cases à cocher, lignes à remplir */
+.cb { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1.2px solid var(--ink); border-radius: .6mm; vertical-align: -0.6mm; margin-right: 1.6mm; }
+.line { border-bottom: 1px solid #8d8a83; height: 8mm; margin: 0; }
+.line.s { height: 7mm; }
+.field { display: flex; align-items: flex-end; gap: 2mm; margin: 0 0 1.6mm; }
+.field .lab { font-weight: 600; white-space: nowrap; }
+.field .fill { flex: 1; border-bottom: 1px solid #8d8a83; height: 5.6mm; }
+.q { font-weight: 700; margin: 4.5mm 0 0; }
+.scale { display: inline-flex; gap: 3mm; margin-left: 2mm; vertical-align: middle; }
+.scale span { width: 6mm; height: 6mm; border: 1.2px solid var(--ink); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5pt; font-weight: 700; }
+
+/* grille à remplir */
+table.grid { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; }
+table.grid th { font-size: 8.4pt; font-weight: 700; padding: 1.8mm 1mm; border: 1px solid var(--ink); background: var(--tint2); text-align: center; }
+table.grid td { border: 1px solid var(--ink); height: 8.2mm; text-align: center; font-size: 9.5pt; }
+table.grid td.n { text-align: left; font-weight: 700; padding-left: 2.4mm; background: #fff; white-space: nowrap; }
+table.frise td { width: 4.1mm; height: 7.6mm; border: 1px solid #9c9890; padding: 0; }
+table.frise td.five { border-left: 1.6px solid var(--ink); }
+table.frise th { font-size: 6.6pt; padding: 1mm 0; border: 0; background: none; text-align: left; font-weight: 600; white-space: nowrap; }
+table.frise td.n { width: 27mm; white-space: nowrap; border: 0; border-bottom: 1px solid #ccc; }
+
+.cit { font-family: var(--serif); font-style: italic; font-size: 11.2pt; }
+.verdict { font-family: var(--serif); font-size: 20pt; font-weight: 700; margin: 0 0 3mm; }
+.step { display: flex; gap: 3.2mm; margin: 0 0 2.6mm; }
+.step .n { flex: 0 0 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 9pt; display: inline-flex; align-items: center; justify-content: center; margin-top: .4mm; }
+.step .b { flex: 1; }
+.tag { display: inline-block; font-size: 7.6pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .5mm 2mm; border: 1.2px solid var(--ink); border-radius: 1mm; margin-right: 1.5mm; vertical-align: .3mm; }
+.tag.A { background: var(--ink); color: #fff; }
+.figure { text-align: center; margin: 3mm 0; }
+.figure svg { max-width: 100%; height: auto; }
+.legend { font-size: 8.6pt; color: var(--mute); }
+.stars { letter-spacing: .12em; font-family: "DejaVu Sans", var(--sans); }
+.nopage { display: none; }
+</style></head><body><section class="page recto" id="p1" data-id="titre"><div style="margin-top:30mm">
+  <p class="eyebrow">Livre-jeu coopératif pour deux adultes · Prototype V2</p>
+  <h1 class="xl">Chambre 217</h1>
+  <p class="chapo" style="margin-top:7mm;font-size:13pt">Trois enquêtes à résoudre à deux. Chacun détient la moitié de la vérité : il faudra parler, comparer, recouper.</p>
+  <hr style="margin:9mm 0 7mm">
+  <div class="cols g3">
+    <div><h2 style="margin-top:0">Un seul livre</h2><p>Les deux joueurs partagent le même exemplaire. Aucun découpage, aucune appli : une feuille, deux faces, un paravent.</p></div>
+    <div><h2 style="margin-top:0">Deux dossiers</h2><p>Le dossier A est au recto, le dossier B au verso. Aucun des deux ne suffit seul à trouver le coupable.</p></div>
+    <div><h2 style="margin-top:0">Une conversation</h2><p>Tout dire, rien montrer. On décrit, on questionne, on recoupe — puis on accuse.</p></div>
+  </div>
+  <div class="box" style="margin-top:14mm">
+    <h3>Version de test n° 2</h3>
+    <p>Imprimez ce document en <b>A4, recto verso, retournement sur le bord long</b>. Vérifiez que la page 7 (dossier A) et la page 8 (dossier B) sont bien au recto et au verso de la même feuille.</p>
+    <p>Trois affaires, de 15 à 30 minutes chacune. Après chaque affaire, remplissez la fiche de test qui lui est associée.</p>
+  </div>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">1</span></div></div></section>
+<section class="page verso" id="p2" data-id="regles1"><p class="eyebrow">Règles du jeu · 1/3</p>
+<h1>Le principe et l’installation</h1>
+<p class="chapo">Dans chaque affaire, un seul coupable. Votre mission à deux : le désigner, preuves à l’appui.</p>
+
+<h2>Deux dossiers, une vérité</h2>
+<p>Chaque affaire est répartie en deux dossiers, <b>A</b> et <b>B</b>. Chacun contient des indices que l’autre n’a pas. <b>Chaque dossier contient au moins une preuve sans laquelle l’affaire ne peut pas être résolue.</b> Il faut donc parler.</p>
+
+<h2>Ce qu’il vous faut</h2>
+<p>Ce livre, un crayon, une gomme. Rien d’autre. Les pages « neutres » (présentation, grilles, schémas) peuvent être lues et annotées par les deux joueurs.</p>
+
+<h2>L’installation : le paravent</h2>
+<p>Chaque affaire occupe <b>une feuille</b> : le dossier A au recto (page de droite), le dossier B au verso. Les pages qui précèdent et suivent cette feuille sont neutres : vous pouvez les voir sans rien gâcher.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="140mm" font-family="Inter, 'Liberation Sans', sans-serif"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1b1b1b"/></marker></defs><rect x="190" y="42" width="130" height="118" fill="#fff" stroke="#5a5a5a" stroke-width="1.5"/><rect x="320" y="42" width="130" height="118" fill="#fff" stroke="#5a5a5a" stroke-width="1.5"/><text x="255" y="148" text-anchor="middle" font-size="11" fill="#5a5a5a">page neutre</text><text x="385" y="148" text-anchor="middle" font-size="11" fill="#5a5a5a">page neutre</text><line x1="320" y1="26" x2="320" y2="174" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round"/><text x="320" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#1b1b1b">feuille dressée = paravent</text><circle cx="52" cy="100" r="26" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><text x="52" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#1b1b1b">B</text><line x1="86" y1="100" x2="308" y2="100" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="128" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b1b1b">lit le verso : dossier B</text><circle cx="588" cy="100" r="26" fill="#1b1b1b"/><text x="588" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">A</text><line x1="554" y1="100" x2="332" y2="100" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="512" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b1b1b">lit le recto : dossier A</text><text x="320" y="194" text-anchor="middle" font-size="10.5" fill="#5a5a5a">Vue de dessus : le livre est posé à plat, ouvert sur la page du dossier A (page de droite).</text></svg></div>
+<ol>
+  <li>Choisissez qui joue A et qui joue B (alternez d’une affaire à l’autre).</li>
+  <li>Posez le livre à plat entre vous, <b>ouvert sur la page du dossier A</b>. Chacun s’assoit d’un côté du livre.</li>
+  <li>Soulevez la feuille et <b>dressez-la à la verticale</b> le long de la reliure : A lit le recto, B lit le verso.</li>
+</ol>
+<div class="box plain">
+  <h3>Si la feuille ne tient pas debout : variante « tour à tour »</h3>
+  <p>A lit sa page en silence pendant que B détourne le regard. Puis on tourne la feuille et B fait de même. Dans tous les cas, ne regardez jamais la page de l’autre.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">2</span></div></div></section>
+<section class="page recto" id="p3" data-id="regles2"><p class="eyebrow">Règles du jeu · 2/3</p>
+<h1>Une affaire, pas à pas</h1>
+
+<div class="step"><span class="n">1</span><div class="b"><b>Lisez la présentation</b> de l’affaire (page neutre) : le contexte, ce que vous savez tous les deux, et les règles propres à l’affaire.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Installez le paravent</b> et lisez votre dossier en silence (environ deux minutes).</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>Tout dire, rien montrer.</b> Dites à voix haute tout ce que contient votre dossier — même mot à mot, si vous voulez — mais ne montrez jamais votre page.</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Cherchez ensemble.</b> Posez des questions, notez, comparez. Les pages neutres contiennent des grilles et des schémas à remplir au crayon.</div></div>
+<div class="step"><span class="n">5</span><div class="b"><b>Accusez.</b> Désignez un coupable et donnez, à voix haute, au moins un élément décisif tiré de chaque dossier.</div></div>
+<div class="step"><span class="n">6</span><div class="b"><b>Vérifiez</b> au corrigé (la page est indiquée sur la présentation de l’affaire), puis remplissez la fiche de test en face.</div></div>
+
+<h2>Les règles d’or (vraies dans toutes les affaires)</h2>
+<ul>
+  <li><b>Un coupable, un seul, qui agit seul.</b></li>
+  <li><b>Tout ce qu’affirment les dossiers est exact</b> : registres, plans, relevés, mesures, témoignages du personnel technique.</li>
+  <li><b>Les innocents ne mentent jamais.</b> Seul le coupable peut mentir dans sa déclaration.</li>
+  <li><b>Tout est dans les dossiers.</b> Aucune connaissance extérieure n’est nécessaire. Rien n’est caché dans la mise en page, ni dans la forme des lettres ou la taille des caractères.</li>
+  <li><b>Les horaires sont à la minute.</b> « De 21 h 50 à 21 h 58 » signifie présent à 21 h 50, plus présent à 21 h 58. On ne compte pas les secondes.</li>
+</ul>
+<div class="box">
+  <h3>Un doute sur une règle ?</h3>
+  <p>Notez-le sur la fiche de test : c’est précisément ce que ce prototype cherche à repérer.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">3</span></div></div></section>
+<section class="page verso" id="p4" data-id="sommaire"><p class="eyebrow">Règles du jeu · 3/3</p>
+<h1>Choisir une affaire</h1>
+<p class="chapo">Les affaires sont indépendantes. Nous vous conseillons de les jouer dans l’ordre.</p>
+
+<table class="t">
+  <tr><th>N°</th><th>Affaire</th><th>Ce qu’on y travaille</th><th class="c">Niveau</th><th class="c">Durée</th></tr>
+  <tr><td class="k">01</td><td><b>Le billet de 23 h 14</b></td><td>Un alibi à vérifier</td><td class="c">●○○</td><td class="c">15–20 min</td></tr>
+  <tr><td class="k">02</td><td><b>La bande effacée</b></td><td>Un plan à recouper</td><td class="c">●●○</td><td class="c">20–30 min</td></tr>
+  <tr><td class="k">03</td><td><b>Le sceau de la verrière</b></td><td>Une chronologie à reconstituer</td><td class="c">●●○</td><td class="c">20–30 min</td></tr>
+</table>
+
+<h2>Où trouver quoi</h2>
+<table class="t compact">
+  <tr><th>Affaire</th><th class="c">Présentation</th><th class="c">Dossier A (recto)</th><th class="c">Dossier B (verso)</th><th class="c">Corrigé</th><th class="c">Fiche de test</th></tr>
+  <tr><td class="k">01</td><td class="c">p. 5</td><td class="c">p. 7</td><td class="c">p. 8</td><td class="c">p. 18</td><td class="c">p. 19</td></tr>
+  <tr><td class="k">02</td><td class="c">p. 9</td><td class="c">p. 11</td><td class="c">p. 12</td><td class="c">p. 20</td><td class="c">p. 21</td></tr>
+  <tr><td class="k">03</td><td class="c">p. 13</td><td class="c">p. 15</td><td class="c">p. 16</td><td class="c">p. 22</td><td class="c">p. 23</td></tr>
+</table>
+
+<h2>Votre verdict</h2>
+<table class="t compact">
+  <tr><td class="k stars">★★★</td><td><b>Affaire classée</b> — bon coupable, avec un élément décisif de chaque dossier.</td></tr>
+  <tr><td class="k stars">★★☆</td><td><b>Piste juste</b> — bon coupable, mais une preuve manque ou n’est citée que par un seul joueur.</td></tr>
+  <tr><td class="k stars">★☆☆</td><td><b>Dossier rouvert</b> — mauvais coupable. Reprenez vos dossiers ensemble : vous avez droit à une seconde accusation avant d’ouvrir le corrigé.</td></tr>
+</table>
+
+<div class="box">
+  <h3>Au fil de la partie</h3>
+  <p>Notez l’heure de début et de fin : le temps de résolution est une donnée essentielle du test. N’ouvrez les corrigés qu’<b>après</b> votre accusation.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">4</span></div></div></section>
+<section class="page recto" id="p5" data-id="a01_brief"><p class="eyebrow">Affaire 01 · Présentation (pour les deux joueurs)</p>
+<h1>Le billet de 23 h 14</h1>
+<p class="chapo">Un tableau disparaît de la chambre 217 de l’hôtel des Trois Marches. Sur la moquette, un billet de contrôle froissé, tamponné « 23 h 14 » : le voleur l’a perdu en sortant. Le tampon prouve qu’à cette minute précise, quelqu’un se trouvait au deuxième étage.</p>
+<p>Cinq membres du personnel de nuit étaient en service. Le lendemain matin, chacun a donné à la police son alibi pour 23 h 14.</p>
+
+<h2>Ce que vous savez tous les deux</h2>
+<ul>
+  <li>À 23 h 14, <b>une seule personne</b> se trouvait à l’étage : le voleur.</li>
+  <li>Les quatre autres étaient ailleurs dans l’hôtel : au bar, en cuisine, à la lingerie ou à la réception.</li>
+  <li>Le voleur est l’un des cinq membres du personnel de nuit (page suivante).</li>
+  <li><b>Les innocents disent la vérité.</b> Le voleur, lui, peut mentir.</li>
+</ul>
+
+<h2>Votre mission</h2>
+<p>Désigner le voleur. Pour cela, <b>vérifiez les alibis</b> : lesquels tiennent, lesquels s’effondrent, et lesquels sont garantis par la logique elle-même.</p>
+
+<div class="box">
+  <h3>Matériel de l’affaire</h3>
+  <p>Dossier A : page 7 (recto). Dossier B : page 8 (verso). Corrigé : page 18 — <b>à n’ouvrir qu’après votre accusation</b>.</p>
+  <p class="mute small">Installez le paravent (page 2) avant de tourner la page.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">5</span></div></div></section>
+<section class="page verso" id="p6" data-id="a01_annexe"><p class="eyebrow">Affaire 01 · Pour les deux joueurs</p>
+<h1>Le personnel de nuit</h1>
+<table class="t">
+  <tr><th>Nom</th><th>Fonction</th></tr>
+  <tr><td class="k">Agathe</td><td>serveuse au bar</td></tr>
+  <tr><td class="k">Bastien</td><td>cuisinier</td></tr>
+  <tr><td class="k">Clara</td><td>commis de cuisine</td></tr>
+  <tr><td class="k">Dorian</td><td>valet de chambre</td></tr>
+  <tr><td class="k">Élodie</td><td>réceptionniste</td></tr>
+</table>
+
+<h2>Les cinq lieux possibles à 23 h 14</h2>
+<p>Le <b>bar</b>, la <b>cuisine</b>, la <b>lingerie</b>, la <b>réception</b> et… l’<b>étage</b>.</p>
+
+<h2>Qui était où ? (à remplir au crayon)</h2>
+<p class="mute small">Cochez ce qui est certain, barrez ce qui est impossible. Une seule personne se trouve à l’étage.</p>
+<table class="grid">
+  <tr><th></th><th>Bar</th><th>Cuisine</th><th>Lingerie</th><th>Réception</th><th>Étage</th></tr>
+  <tr><td class="n">Agathe</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td class="n">Bastien</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td class="n">Clara</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td class="n">Dorian</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td class="n">Élodie</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>Notes</h2>
+<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">6</span></div></div></section>
+<section class="page recto" id="p7" data-id="a01_A"><div class="tab A">A</div>
+<p class="eyebrow">Affaire 01 &nbsp;/&nbsp; Dossier A</p>
+<div class="secret">Pour le joueur A seulement</div>
+<h1>Le billet de 23 h 14</h1>
+<p class="chapo">Vous détenez les déclarations des cinq membres du personnel, recueillies séparément par la police.</p>
+
+<h2>Déclarations pour 23 h 14</h2>
+<p>Chacun a été interrogé seul, sans connaître ce que disaient les autres.</p>
+<table class="t">
+  <tr><th style="width:26mm">Nom</th><th>Déclaration</th></tr>
+  <tr><td class="k">Agathe</td><td class="cit">« J’étais au bar, seule au comptoir. »</td></tr>
+  <tr><td class="k">Bastien</td><td class="cit">« J’étais en cuisine avec Clara. »</td></tr>
+  <tr><td class="k">Clara</td><td class="cit">« J’étais en cuisine avec Bastien. »</td></tr>
+  <tr><td class="k">Dorian</td><td class="cit">« J’étais à la lingerie, seul. »</td></tr>
+  <tr><td class="k">Élodie</td><td class="cit">« J’étais à la réception, à mon poste. »</td></tr>
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Les innocents disent la vérité, le voleur peut mentir. À vous de décrire ces déclarations à votre partenaire — et de réfléchir à ce qu’elles impliquent <i>entre elles</i>.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">7</span></div></div></section>
+<section class="page verso" id="p8" data-id="a01_B"><div class="tab B">B</div>
+<p class="eyebrow">Affaire 01 &nbsp;/&nbsp; Dossier B</p>
+<div class="secret">Pour le joueur B seulement</div>
+<h1>Le billet de 23 h 14</h1>
+<p class="chapo">Vous détenez les relevés de la veilleuse de nuit : ce que les installations de l’hôtel ont réellement enregistré à 23 h 14.</p>
+
+<h2>Relevés par lieu</h2>
+<p>Ces relevés sont certains.</p>
+<table class="t">
+  <tr><th style="width:28mm">Lieu</th><th>Ce qui a été enregistré</th></tr>
+  <tr><td class="k">Bar</td><td>Le ticket n° 0314 est horodaté 23 h 14. Le barman a servi Agathe en personne et la reconnaît.</td></tr>
+  <tr><td class="k">Réception</td><td>La caméra de la réception montre Élodie à son poste de 23 h 10 à 23 h 20.</td></tr>
+  <tr><td class="k">Cuisine</td><td>Ni caméra, ni badge, ni témoin extérieur.</td></tr>
+  <tr><td class="k">Lingerie</td><td>Ni caméra, ni badge, ni témoin extérieur.</td></tr>
+  <tr><td class="k">Étage</td><td>Caméra du couloir en panne depuis 22 h : aucun visage enregistré.</td></tr>
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Vous ne connaissez pas les déclarations du personnel. Interrogez votre partenaire : <i>qui prétend être où ?</i> — puis confrontez ses réponses à vos relevés.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">8</span></div></div></section>
+<section class="page recto" id="p9" data-id="a02_brief"><p class="eyebrow">Affaire 02 · Présentation (pour les deux joueurs)</p>
+<h1>La bande effacée</h1>
+<p class="chapo">La collectionneuse Nora a confié une bande rare à la salle d’écoute de la Maison du Son. Elle était rangée dans la vitrine d’archives de la salle. À la fin de la séance de 20 h 30, la bande de Nora s’est révélée remplacée par une bande vierge.</p>
+<p>Six personnes assistaient à la séance, assises autour de la grande table. Les chaises sont vissées au sol. Le technicien, au pupitre, surveillait ses réglages.</p>
+
+<h2>Ce que vous savez tous les deux</h2>
+<ul>
+  <li>La vitrine d’archives s’ouvre à la main, par une porte qui donne <b>du côté de la table</b>. Échanger une bande prend quelques secondes.</li>
+  <li>Une personne assise atteint un objet situé à <b>1,00 m</b> au plus, mesuré depuis le <b>centre de sa chaise</b>.</li>
+  <li>Le coupable est l’un des six participants. Six participants, six chaises, une personne par chaise.</li>
+  <li>Vous ne connaissez pas encore qui est assis où : c’est le cœur de l’enquête.</li>
+</ul>
+
+<h2>Votre mission</h2>
+<p>Désigner le coupable en <b>recoupant le plan de la salle</b> avec ce que les témoins ont vu. Le vocabulaire précis (« en face », « voisin direct »…) est défini page suivante.</p>
+
+<div class="box">
+  <h3>Matériel de l’affaire</h3>
+  <p>Dossier A : page 11 (recto). Dossier B : page 12 (verso). Corrigé : page 20 — <b>à n’ouvrir qu’après votre accusation</b>.</p>
+  <p class="mute small">Installez le paravent (page 2) avant de tourner la page.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">9</span></div></div></section>
+<section class="page verso" id="p10" data-id="a02_annexe"><p class="eyebrow">Affaire 02 · Pour les deux joueurs</p>
+<h1>Participants et vocabulaire</h1>
+
+<div class="cols">
+  <div>
+    <h2 style="margin-top:0">Les six participants</h2>
+    <table class="t compact">
+      <tr><th>Nom</th><th>Profession</th></tr>
+      <tr><td class="k">Émile</td><td>ingénieur du son</td></tr>
+      <tr><td class="k">Farah</td><td>journaliste</td></tr>
+      <tr><td class="k">Gabriel</td><td>collectionneur</td></tr>
+      <tr><td class="k">Hana</td><td>musicienne</td></tr>
+      <tr><td class="k">Ilan</td><td>libraire</td></tr>
+      <tr><td class="k">Jade</td><td>restauratrice</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2 style="margin-top:0">Croquis de la table</h2>
+    <div class="figure" style="margin-top:2mm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" width="74mm" font-family="Inter, 'Liberation Sans', sans-serif"><rect x="38" y="62" width="224" height="46" rx="7" fill="#eeece7" stroke="#5a5a5a" stroke-width="1.2"/><rect x="54" y="22" width="32" height="32" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="54" y1="22" x2="86" y2="22" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="70" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1b">1</text><rect x="134" y="22" width="32" height="32" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="134" y1="22" x2="166" y2="22" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="150" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1b">2</text><rect x="214" y="22" width="32" height="32" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="214" y1="22" x2="246" y2="22" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="230" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1b">3</text><rect x="54" y="118" width="32" height="32" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="54" y1="150" x2="86" y2="150" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="70" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1b">4</text><rect x="134" y="118" width="32" height="32" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="134" y1="150" x2="166" y2="150" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="150" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1b">5</text><rect x="214" y="118" width="32" height="32" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="214" y1="150" x2="246" y2="150" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="230" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1b">6</text></svg></div>
+    <p class="legend">Les numéros servent à vous repérer entre vous. Ni la porte, ni la fenêtre, ni aucun autre repère ne sont sur ce croquis : ils sont sur le plan du dossier A.</p>
+  </div>
+</div>
+
+<h2>Vocabulaire précis</h2>
+<table class="t compact">
+  <tr><td class="k">En face de</td><td>Sur l’autre grand côté de la table, exactement en vis-à-vis (la chaise 1 est en face de la 4, la 2 de la 5, la 3 de la 6).</td></tr>
+  <tr><td class="k">Du même côté</td><td>Sur le même grand côté de la table (la rangée du haut ou celle du bas du croquis).</td></tr>
+  <tr><td class="k">Voisin direct</td><td>Sur la chaise juste à côté, sur le même grand côté de la table.</td></tr>
+  <tr><td class="k">Du côté de la fenêtre (ou de la porte)</td><td>En direction de la fenêtre (ou de la porte), en suivant la longueur de la table.</td></tr>
+  <tr><td class="k">La plus proche de la porte</td><td>La chaise dont le centre est le plus proche du milieu de la porte.</td></tr>
+  <tr><td class="k">Dans le dos</td><td>L’objet se trouve directement derrière le dossier de la chaise.</td></tr>
+</table>
+
+<h2>Qui est où ? (à remplir au crayon)</h2>
+<table class="grid">
+  <tr><th>Chaise</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+  <tr><td class="n">Occupant</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">10</span></div></div></section>
+<section class="page recto" id="p11" data-id="a02_A"><div class="tab A">A</div>
+<p class="eyebrow">Affaire 02 &nbsp;/&nbsp; Dossier A</p>
+<div class="secret">Pour le joueur A seulement</div>
+<h1>La bande effacée</h1>
+<p class="chapo" style="margin-bottom:2mm">Vous détenez le plan de la salle d’écoute, vue de dessus, et deux notes du technicien.</p>
+
+<div class="figure" style="margin:2mm 0 1mm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 178" width="172mm" font-family="Inter, 'Liberation Sans', sans-serif" role="img" aria-label="Plan de la salle d’écoute"><rect x="34.0" y="14.0" width="180.0" height="120.0" fill="#fff"/><rect x="84.0" y="62.0" width="76.0" height="24.000000000000004" rx="6" fill="#eeece7" stroke="#5a5a5a" stroke-width="1.2"/><text x="122.0" y="78.0" text-anchor="middle" font-size="9.5" fill="#5a5a5a" letter-spacing="1.5">TABLE</text><line x1="34.0" y1="14.0" x2="214.0" y2="14.0" stroke="#1b1b1b" stroke-width="4" stroke-linecap="square"/><line x1="34.0" y1="134.0" x2="214.0" y2="134.0" stroke="#1b1b1b" stroke-width="4" stroke-linecap="square"/><line x1="34.0" y1="14.0" x2="34.0" y2="32.0" stroke="#1b1b1b" stroke-width="4" stroke-linecap="square"/><line x1="34.0" y1="52.0" x2="34.0" y2="134.0" stroke="#1b1b1b" stroke-width="4" stroke-linecap="square"/><line x1="214.0" y1="14.0" x2="214.0" y2="94.0" stroke="#1b1b1b" stroke-width="4" stroke-linecap="square"/><line x1="214.0" y1="118.0" x2="214.0" y2="134.0" stroke="#1b1b1b" stroke-width="4" stroke-linecap="square"/><line x1="34.0" y1="32.0" x2="54.0" y2="32.0" stroke="#1b1b1b" stroke-width="1.6"/><path d="M 54.0 32.0 A 20.0 20.0 0 0 1 34.0 52.0" fill="none" stroke="#5a5a5a" stroke-width="1" stroke-dasharray="3 3"/><text x="26.0" y="42.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1b1b1b" transform="rotate(-90 26.0 42.0)" letter-spacing="1.5">PORTE</text><line x1="211.0" y1="94.0" x2="211.0" y2="118.0" stroke="#1b1b1b" stroke-width="1.2"/><line x1="214.0" y1="94.0" x2="214.0" y2="118.0" stroke="#1b1b1b" stroke-width="1.2"/><line x1="217.0" y1="94.0" x2="217.0" y2="118.0" stroke="#1b1b1b" stroke-width="1.2"/><text x="230.0" y="106.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1b1b1b" transform="rotate(90 230.0 106.0)" letter-spacing="1.5">FENÊTRE</text><rect x="112.0" y="120.0" width="23.999999999999993" height="12.00000000000001" fill="#d9d6cf" stroke="#1b1b1b" stroke-width="1.4"/><text x="124.0" y="114.0" text-anchor="middle" font-size="9" font-weight="700" fill="#1b1b1b" letter-spacing="1">PUPITRE</text><rect x="168.0" y="42.0" width="15.999999999999996" height="24.000000000000004" fill="#d9d6cf" stroke="#1b1b1b" stroke-width="1.4"/><line x1="168.0" y1="45.0" x2="168.0" y2="63.0" stroke="#1b1b1b" stroke-width="3.2"/><text x="176.0" y="36.0" text-anchor="middle" font-size="9" font-weight="700" fill="#1b1b1b" letter-spacing="1">VITRINE</text><rect x="88.0" y="46.0" width="16.0" height="16.0" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="88.0" y1="46.0" x2="104.0" y2="46.0" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="96.0" y="59.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">1</text><rect x="116.0" y="46.0" width="16.0" height="16.0" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="116.0" y1="46.0" x2="132.0" y2="46.0" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="124.0" y="59.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">2</text><rect x="144.0" y="46.0" width="16.0" height="16.0" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="144.0" y1="46.0" x2="160.0" y2="46.0" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="152.0" y="59.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">3</text><rect x="88.0" y="86.0" width="16.0" height="16.0" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="88.0" y1="102.0" x2="104.0" y2="102.0" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="96.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">4</text><rect x="116.0" y="86.0" width="16.0" height="16.0" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="116.0" y1="102.0" x2="132.0" y2="102.0" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="124.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">5</text><rect x="144.0" y="86.0" width="16.0" height="16.0" rx="5" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><line x1="144.0" y1="102.0" x2="160.0" y2="102.0" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"/><text x="152.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">6</text><line x1="34.0" y1="154.0" x2="74.0" y2="154.0" stroke="#1b1b1b" stroke-width="1.6"/><line x1="34.0" y1="151.0" x2="34.0" y2="157.0" stroke="#1b1b1b" stroke-width="1.2"/><line x1="54.0" y1="151.0" x2="54.0" y2="157.0" stroke="#1b1b1b" stroke-width="1.2"/><line x1="74.0" y1="151.0" x2="74.0" y2="157.0" stroke="#1b1b1b" stroke-width="1.2"/><text x="80.0" y="157.5" font-size="9" fill="#5a5a5a">2 m</text><path d="M 198.0 162.0 L 198.0 146.0 M 194.0 151.0 L 198.0 146.0 L 202.0 151.0" stroke="#1b1b1b" stroke-width="1.4" fill="none"/><text x="207.0" y="157.0" font-size="9.5" font-weight="700" fill="#1b1b1b">N</text></svg></div>
+
+<p class="legend" style="margin:0 0 3mm">Trait épais sur la vitrine : sa porte, côté table. Chaque chaise est représentée avec son dossier (trait épais côté mur).</p>
+
+<h3 style="margin-top:2mm">Cotes relevées par le technicien · distance de chaque chaise à la vitrine</h3>
+<table class="t compact" style="margin-top:1mm">
+  <tr><th class="c">Chaise 1</th><th class="c">Chaise 2</th><th class="c">Chaise 3</th><th class="c">Chaise 4</th><th class="c">Chaise 5</th><th class="c">Chaise 6</th></tr>
+  <tr><td class="c"><b>3,6 m</b></td><td class="c"><b>2,2 m</b></td><td class="c"><b>0,8 m</b></td><td class="c"><b>3,9 m</b></td><td class="c"><b>2,6 m</b></td><td class="c"><b>1,6 m</b></td></tr>
+</table>
+<p class="legend" style="margin-top:-2mm">Mesurées du centre de la chaise au bord le plus proche de la vitrine.</p>
+
+<div class="cols" style="margin-top:3mm">
+  <div class="box" style="margin:0"><h3>Note sur l’installation</h3><p class="cit" style="margin:0">« Farah avait le pupitre du technicien dans le dos. »</p></div>
+  <div class="box" style="margin:0"><h3>Feuille d’émargement</h3><p class="cit" style="margin:0">« Jade et Gabriel ont signé sur des tablettes qui se faisaient face, de part et d’autre de la table. »</p></div>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">11</span></div></div></section>
+<section class="page verso" id="p12" data-id="a02_B"><div class="tab B">B</div>
+<p class="eyebrow">Affaire 02 &nbsp;/&nbsp; Dossier B</p>
+<div class="secret">Pour le joueur B seulement</div>
+<h1>La bande effacée</h1>
+<p class="chapo">Vous détenez la déposition du technicien. Il ne connaît pas les numéros de chaises : il décrit les positions avec ses propres mots.</p>
+
+<h2>Ce que le technicien a vu</h2>
+<table class="t">
+  <tr><td class="cit">« Gabriel était le voisin direct de Farah, du côté de la fenêtre. »</td></tr>
+  <tr><td class="cit">« Hana occupait la place la plus proche de la porte. »</td></tr>
+  <tr><td class="cit">« Émile était assis du même côté de la table que Hana. »</td></tr>
+</table>
+
+<h2>Sa certitude</h2>
+<div class="box plain">
+  <p class="cit" style="margin:0">« Personne ne s’est levé de sa chaise pendant toute la séance. J’en suis certain : le moindre mouvement de chaise vissée au sol s’entend dans mon casque. La bande a été échangée par quelqu’un resté assis. »</p>
+</div>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Vous ne connaissez ni la salle, ni la position de la porte, de la fenêtre ou de la vitrine. Interrogez votre partenaire : <i>que montre le plan ?</i></p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">12</span></div></div></section>
+<section class="page recto" id="p13" data-id="a03_brief"><p class="eyebrow">Affaire 03 · Présentation (pour les deux joueurs)</p>
+<h1>Le sceau de la verrière</h1>
+<p class="chapo">Pendant la réception du gouverneur, une lettre scellée est posée sur la console de la verrière, sous l’œil d’un photographe. Quand on veut la reprendre, elle a disparu, enveloppe et sceau compris.</p>
+<p>La verrière n’a qu’une porte. Une hôtesse y note dans un carnet l’heure d’arrivée de chaque invité ; un compteur automatique enregistre chaque sortie. Quatre invités ont passé du temps dans la verrière ce soir-là.</p>
+
+<h2>Ce que vous savez tous les deux</h2>
+<ul>
+  <li>Le vol a eu lieu <b>entre deux clichés</b> : sur le premier, la lettre est sur la console ; sur le second, la console est vide.</li>
+  <li><b>Nul ne vole devant témoin.</b> Le voleur a agi à un moment où il était <b>seul</b> dans la verrière.</li>
+  <li>Un invité est présent <b>de la minute de son arrivée jusqu’à celle de son départ, exclue</b>.</li>
+  <li><b>Trois horloges, trois heures.</b> L’horloge de la <b>réception</b> est la référence : elle est exacte. L’appareil du photographe et le compteur de la porte ne sont pas à l’heure ; chacun garde son décalage, constant toute la soirée. Pour comparer, il faut tout ramener à l’heure de la réception.</li>
+</ul>
+
+<h2>Votre mission</h2>
+<p>Reconstituer qui était dans la verrière, minute par minute, pour désigner le voleur.</p>
+
+<div class="box">
+  <h3>Matériel de l’affaire</h3>
+  <p>Dossier A : page 15 (recto). Dossier B : page 16 (verso). Corrigé : page 22 — <b>à n’ouvrir qu’après votre accusation</b>.</p>
+  <p class="mute small">Installez le paravent (page 2) avant de tourner la page.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">13</span></div></div></section>
+<section class="page verso" id="p14" data-id="a03_annexe"><p class="eyebrow">Affaire 03 · Pour les deux joueurs</p>
+<h1>La frise de la soirée</h1>
+<p class="chapo">Les quatre invités : <b>Inès</b>, <b>Jonas</b>, <b>Karim</b> et <b>Léa</b>.</p>
+
+<h2>Frise à remplir au crayon (heure de la réception)</h2>
+<p class="mute small">Une case = une minute. Noircissez les minutes de présence de chaque invité, puis comptez les présents dans la dernière ligne. Marquez par un trait la fenêtre du vol.</p>
+<table class="grid frise">
+  <tr><th class="n"></th><th colspan="5">21:45</th><th colspan="5">21:50</th><th colspan="5">21:55</th><th colspan="5">22:00</th><th colspan="5">22:05</th><th colspan="5">22:10</th><th colspan="5">22:15</th></tr>
+  <tr><td class="n"><b>Inès</b></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+  <tr><td class="n"><b>Jonas</b></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+  <tr><td class="n"><b>Karim</b></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+  <tr><td class="n"><b>Léa</b></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+  <tr><td class="n"><b>Présents</b></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+  <tr><td class="n"><b>Fenêtre du vol</b></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="five"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+</table>
+
+<h2>Aide-mémoire pour convertir les heures</h2>
+<div class="box plain">
+  <p>Si une horloge <b>avance</b> de 3 minutes sur la réception, elle affiche 22 h 05 quand la réception affiche 22 h 02 : pour revenir à l’heure de la réception, <b>retranchez 3 minutes</b>.</p>
+  <p>Si elle <b>retarde</b> de 3 minutes, elle affiche 22 h 00 quand la réception affiche 22 h 03 : <b>ajoutez 3 minutes</b>.</p>
+</div>
+
+<h2>Notes</h2>
+<div class="line"></div><div class="line"></div><div class="line"></div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">14</span></div></div></section>
+<section class="page recto" id="p15" data-id="a03_A"><div class="tab A">A</div>
+<p class="eyebrow">Affaire 03 &nbsp;/&nbsp; Dossier A</p>
+<div class="secret">Pour le joueur A seulement</div>
+<h1>Le sceau de la verrière</h1>
+<p class="chapo">Vous détenez le carnet d’accueil de l’hôtesse et les deux clichés du photographe.</p>
+
+<h2>Carnet d’accueil de la verrière</h2>
+<p>Heures notées par l’hôtesse, à <b>l’horloge de la réception</b>. Le carnet note les arrivées ; il ne note pas les départs.</p>
+<table class="t">
+  <tr><th>Invité</th><th>Arrivée dans la verrière</th></tr>
+  <tr><td class="k">Inès</td><td>21 h 50</td></tr>
+  <tr><td class="k">Jonas</td><td>21 h 54</td></tr>
+  <tr><td class="k">Karim</td><td>22 h 01</td></tr>
+  <tr><td class="k">Léa</td><td>22 h 03</td></tr>
+</table>
+
+<h2>Clichés du photographe</h2>
+<p>Heures affichées par <b>l’appareil photo</b>.</p>
+<table class="t">
+  <tr><th style="width:28mm">Cliché</th><th style="width:34mm">Heure de l’appareil</th><th>Ce que l’on voit</th></tr>
+  <tr><td class="k">Cliché 1</td><td>21 h 51</td><td>La lettre scellée est sur la console, sceau intact.</td></tr>
+  <tr><td class="k">Cliché 2</td><td>22 h 02</td><td>La console est vide.</td></tr>
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Vous ne savez pas quand les invités sont partis, ni de combien l’appareil s’écarte de l’horloge de la réception. Votre partenaire détient ces informations.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">15</span></div></div></section>
+<section class="page verso" id="p16" data-id="a03_B"><div class="tab B">B</div>
+<p class="eyebrow">Affaire 03 &nbsp;/&nbsp; Dossier B</p>
+<div class="secret">Pour le joueur B seulement</div>
+<h1>Le sceau de la verrière</h1>
+<p class="chapo">Vous détenez le relevé du compteur de la porte et les relevés d’étalonnage des horloges.</p>
+
+<h2>Compteur de la porte de la verrière</h2>
+<p>Heures de sortie, à <b>l’horloge du compteur</b>. Le compteur note les sorties ; il ne note pas les arrivées.</p>
+<table class="t">
+  <tr><th>Invité</th><th>Sortie de la verrière</th></tr>
+  <tr><td class="k">Inès</td><td>22 h 02</td></tr>
+  <tr><td class="k">Jonas</td><td>22 h 07</td></tr>
+  <tr><td class="k">Karim</td><td>22 h 16</td></tr>
+  <tr><td class="k">Léa</td><td>22 h 13</td></tr>
+</table>
+
+<h2>Étalonnages</h2>
+<table class="t">
+  <tr><td class="k" style="width:30mm">Appareil photo</td><td>Sur un cliché d’étalonnage, l’appareil affichait 21 h 49 pendant que l’horloge de la réception affichait 21 h 53.</td></tr>
+  <tr><td class="k">Compteur de la porte</td><td>Quand l’horloge de la réception affichait 22 h 00, le compteur de la porte affichait 22 h 04.</td></tr>
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Vous ne savez pas quand les invités sont arrivés, ni quand ont été pris les clichés. Votre partenaire détient ces informations.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">16</span></div></div></section>
+<section class="page recto" id="p17" data-id="corriges"><p class="eyebrow">Corrigés · À ouvrir après la partie</p>
+<h1>Les solutions</h1>
+<p class="chapo">Avant de tourner la page : avez-vous prononcé votre accusation, avec un élément décisif de chaque dossier ?</p>
+
+<div class="box">
+  <h3>Comment sont rangés les corrigés</h3>
+  <p>Chaque corrigé occupe une <b>page de gauche</b>, face à sa fiche de test. Une double page ne montre jamais la solution d’une autre affaire : vous pouvez ouvrir un corrigé sans rien gâcher des suivants.</p>
+</div>
+<table class="t">
+  <tr><th>Affaire</th><th class="c">Corrigé</th><th class="c">Fiche de test</th></tr>
+  <tr><td class="k">01 &nbsp;Le billet de 23 h 14</td><td class="c">p. 18</td><td class="c">p. 19</td></tr>
+  <tr><td class="k">02 &nbsp;La bande effacée</td><td class="c">p. 20</td><td class="c">p. 21</td></tr>
+  <tr><td class="k">03 &nbsp;Le sceau de la verrière</td><td class="c">p. 22</td><td class="c">p. 23</td></tr>
+</table>
+<p class="mute">Une fois les trois affaires jouées, la page 24 recueille le bilan du prototype.</p><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">17</span></div></div></section>
+<section class="page verso" id="p18" data-id="corrige_01"><p class="eyebrow">Corrigé · Affaire 01</p>
+<p class="verdict">Le voleur est Dorian.</p>
+<p class="mute" style="margin-bottom:4mm">Le billet de 23 h 14 · mécanique : alibi à vérifier</p>
+
+<div class="cols">
+  <div class="box" style="margin-top:0"><h3><span class="tag A">A</span>Élément décisif</h3><p>Bastien et Clara <b>se couvrent mutuellement</b> : chacun dit être en cuisine avec l’autre.</p></div>
+  <div class="box plain" style="margin-top:0"><h3><span class="tag">B</span>Éléments décisifs</h3><p>Le barman a servi <b>Agathe</b> à 23 h 14. La caméra de la réception montre <b>Élodie</b> à son poste.</p></div>
+</div>
+
+<h2>Le raisonnement</h2>
+<div class="step"><span class="n">1</span><div class="b">Le billet prouve qu’<b>une seule</b> personne était à l’étage. Les quatre autres sont innocentes, donc <b>leurs déclarations sont vraies</b>.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Bastien et Clara sont hors de cause.</b> Supposons que l’un des deux soit le voleur : l’autre, innocent donc sincère, le placerait en cuisine à 23 h 14 — or le voleur était à l’étage. Contradiction. L’alibi croisé, qui paraît louche, est en réalité le plus solide de l’affaire.</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>Agathe et Élodie sont vérifiées.</b> Le barman a servi Agathe en personne à 23 h 14 : elle n’était pas à l’étage. La caméra montre Élodie à la réception de 23 h 10 à 23 h 20 : elle non plus.</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Il reste Dorian.</b> Il affirme être seul à la lingerie ; or rien ne peut le confirmer ni le démentir (ni caméra, ni badge, ni témoin). Les quatre autres étant mis hors de cause, il est le seul à pouvoir se trouver à l’étage.</div></div>
+
+<h2>Pourquoi pas les autres ?</h2>
+<table class="t compact">
+  <tr><th>Suspect</th><th>Écarté grâce à…</th><th class="c">Dossier</th></tr>
+  <tr><td class="k">Agathe</td><td>Le barman la reconnaît au bar à 23 h 14.</td><td class="c">B</td></tr>
+  <tr><td class="k">Élodie</td><td>La caméra de la réception la montre à son poste.</td><td class="c">B</td></tr>
+  <tr><td class="k">Bastien</td><td>Clara, innocente si lui est coupable, le place en cuisine.</td><td class="c">A</td></tr>
+  <tr><td class="k">Clara</td><td>Bastien, innocent si elle est coupable, la place en cuisine.</td><td class="c">A</td></tr>
+</table>
+
+<div class="box" style="margin-top:2mm;padding:2.8mm 4.5mm">
+  <h3>Vérification d’unicité</h3>
+  <p class="small">Dossier A seul : restent <b>Agathe, Dorian, Élodie</b>. Dossier B seul : restent <b>Bastien, Clara, Dorian</b>. Réunis : <b>Dorian</b> seul (contrôlé en énumérant toutes les situations possibles, voir <i>verification/rapport_verification.md</i>).</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">18</span></div></div></section>
+<section class="page recto" id="p19" data-id="test_01"><p class="eyebrow">Fiche de test · Une par duo et par affaire</p>
+<h1 style="font-size:24pt">Affaire 01 · Le billet de 23 h 14</h1>
+<div class="field" style="margin-top:3mm"><span class="lab">Duo (initiales)</span><span class="fill"></span><span class="lab">Date</span><span class="fill" style="max-width:34mm"></span></div>
+<div class="field"><span class="lab">A =</span><span class="fill"></span><span class="lab">B =</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Début</span><span class="fill" style="max-width:20mm"></span><span class="lab">Fin</span><span class="fill" style="max-width:20mm"></span><span class="lab">Durée avant l’accusation (min)</span><span class="fill" style="max-width:22mm"></span></div>
+
+<p class="q">Mise en place</p>
+<p style="margin:0"><span class="cb"></span>Paravent &nbsp; <span class="cb"></span>Tour à tour &nbsp; — Le dispositif a-t-il gêné ou fonctionné ?</p>
+<div class="line s"></div>
+
+<p class="q">Accusation</p>
+<div class="field"><span class="lab">Coupable désigné</span><span class="fill"></span><span class="lab">Essais</span><span class="fill" style="max-width:14mm"></span><span class="cb"></span>juste <span class="cb"></span>faux</div>
+<div class="field"><span class="lab">Élément décisif cité par A</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Élément décisif cité par B</span><span class="fill"></span></div>
+
+<p class="q">Sans l’autre, auriez-vous pu conclure ? <span class="mute" style="font-weight:400">(1 = impossible · 5 = sans problème)</span></p>
+<p style="margin:0">Joueur A <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span> &nbsp;&nbsp; Joueur B <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Difficulté ressentie</p>
+<p style="margin:0"><span class="cb"></span>Trop facile &nbsp; <span class="cb"></span>Juste bien &nbsp; <span class="cb"></span>Trop difficile &nbsp;&nbsp; Plaisir <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Où avez-vous bloqué ?</p>
+<p style="margin:0"><span class="cb"></span>Une règle &nbsp; <span class="cb"></span>Un indice ambigu &nbsp; <span class="cb"></span>Le vocabulaire &nbsp; <span class="cb"></span>Lecture du plan / des tableaux &nbsp; <span class="cb"></span>Se faire comprendre de l’autre &nbsp; <span class="cb"></span>Autre</p>
+
+<p class="q">Quelle phrase, quel mot ou quelle règle vous a fait hésiter ? <span class="mute" style="font-weight:400">(page et ligne)</span></p>
+<div class="line s"></div><div class="line s"></div>
+
+<p class="q">Avez-vous d’abord soupçonné Bastien et Clara ? À quel moment avez-vous compris que leur alibi croisé les innocentait ?</p>
+<div class="line s"></div>
+<p class="q">La règle « les innocents ne mentent jamais » a-t-elle été comprise sans discussion ?</p>
+<div class="line s"></div>
+
+<p class="q">Envie de jouer l’affaire suivante ?</p>
+<p style="margin:0"><span class="cb"></span>Oui &nbsp; <span class="cb"></span>Non &nbsp; — Pourquoi ?</p>
+<div class="line s"></div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">19</span></div></div></section>
+<section class="page verso" id="p20" data-id="corrige_02"><p class="eyebrow">Corrigé · Affaire 02</p>
+<p class="verdict">Le coupable est Jade.</p>
+<p class="mute" style="margin-bottom:3mm">La bande effacée · mécanique : plan à recouper</p>
+
+<div class="cols">
+  <div class="box" style="margin-top:0"><h3><span class="tag A">A</span>Éléments décisifs</h3><p>Seule la chaise 3 est à portée de la vitrine (0,8 m ; la suivante est à 1,6 m). Farah a le pupitre dans le dos. Jade et Gabriel se font face.</p></div>
+  <div class="box plain" style="margin-top:0"><h3><span class="tag">B</span>Éléments décisifs</h3><p>Personne ne s’est levé. Gabriel est le voisin direct de Farah, du côté de la fenêtre.</p></div>
+</div>
+
+<div class="step" style="margin-top:3mm"><span class="n">1</span><div class="b"><b>Quelle chaise ?</b> (A + B) Sur le plan, seule la chaise 3 est à moins de 1,00 m de la vitrine. Comme personne ne s’est levé, le coupable occupe la chaise 3.</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Farah.</b> (A) Le pupitre n’est dans le dos que de la chaise 5 : Farah est en 5.</div></div>
+<div class="step"><span class="n">3</span><div class="b"><b>Gabriel.</b> (B, avec la fenêtre du plan A) La fenêtre est à l’est ; Gabriel est le voisin direct de Farah de ce côté : il est en 6.</div></div>
+<div class="step"><span class="n">4</span><div class="b"><b>Jade.</b> (A) Jade fait face à Gabriel, donc à la chaise 6 : elle est en 3. <b>C’est la place de la vitrine.</b></div></div>
+
+<div class="figure" style="margin:1mm 0 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="142mm" font-family="Inter, 'Liberation Sans', sans-serif"><rect x="150" y="116" width="280" height="56" rx="8" fill="#eeece7" stroke="#5a5a5a" stroke-width="1.3"/><text x="290" y="149" text-anchor="middle" font-size="11" fill="#5a5a5a" letter-spacing="2">TABLE</text><rect x="173" y="78" width="34" height="34" rx="6" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><line x1="173" y1="78" x2="207" y2="78" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><text x="190" y="101" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">1</text><text x="190" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">Hana</text><rect x="273" y="78" width="34" height="34" rx="6" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><line x1="273" y1="78" x2="307" y2="78" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><text x="290" y="101" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">2</text><text x="290" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">Émile</text><rect x="373" y="78" width="34" height="34" rx="6" fill="#1b1b1b" stroke="#1b1b1b" stroke-width="1.8"/><line x1="373" y1="78" x2="407" y2="78" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><text x="390" y="101" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text><text x="390" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">Jade</text><rect x="173" y="182" width="34" height="34" rx="6" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><line x1="173" y1="216" x2="207" y2="216" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><text x="190" y="205" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">4</text><text x="190" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">Ilan</text><rect x="273" y="182" width="34" height="34" rx="6" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><line x1="273" y1="216" x2="307" y2="216" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><text x="290" y="205" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">5</text><text x="290" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">Farah</text><rect x="373" y="182" width="34" height="34" rx="6" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><line x1="373" y1="216" x2="407" y2="216" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><text x="390" y="205" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1b">6</text><text x="390" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1b">Gabriel</text><text x="38" y="96" font-size="11" font-weight="700" fill="#1b1b1b" letter-spacing="1.5">PORTE</text><path d="M 24 78 L 24 114" stroke="#1b1b1b" stroke-width="5"/><text x="536" y="200" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b" letter-spacing="1.5">FENÊTRE</text><line x1="545" y1="178" x2="545" y2="218" stroke="#1b1b1b" stroke-width="1.3"/><line x1="548" y1="178" x2="548" y2="218" stroke="#1b1b1b" stroke-width="1.3"/><line x1="551" y1="178" x2="551" y2="218" stroke="#1b1b1b" stroke-width="1.3"/><rect x="446" y="70" width="52" height="48" fill="#d9d6cf" stroke="#1b1b1b" stroke-width="1.5"/><line x1="446" y1="74" x2="446" y2="114" stroke="#1b1b1b" stroke-width="4"/><text x="472" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#1b1b1b" letter-spacing="1">VITRINE</text><rect x="248" y="262" width="84" height="20" fill="#d9d6cf" stroke="#1b1b1b" stroke-width="1.5"/><text x="290" y="276" text-anchor="middle" font-size="10" font-weight="700" fill="#1b1b1b" letter-spacing="1">PUPITRE</text></svg></div>
+<p class="small" style="margin:0 0 2mm"><b>Contrôle du placement.</b> Hana est la plus proche de la porte : chaise 1. Émile est du même côté de la table que Hana : il est en 2, la 3 étant prise. Ilan occupe la dernière chaise, la 4. <b>Un seul placement</b> des six personnes satisfait tous les indices.</p>
+
+<div class="box">
+  <h3>Vérification d’unicité</h3>
+  <p class="small" style="margin:0">Sans le plan, B ne peut situer ni la porte, ni la fenêtre, ni la vitrine : six coupables restent possibles. Sans les indices de B ni le témoignage « personne ne s’est levé », A laisse cinq coupables possibles. Chacun des indices de A (Farah/pupitre, Jade/Gabriel) et celui de B (Gabriel/Farah/fenêtre) est nécessaire.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">20</span></div></div></section>
+<section class="page recto" id="p21" data-id="test_02"><p class="eyebrow">Fiche de test · Une par duo et par affaire</p>
+<h1 style="font-size:24pt">Affaire 02 · La bande effacée</h1>
+<div class="field" style="margin-top:3mm"><span class="lab">Duo (initiales)</span><span class="fill"></span><span class="lab">Date</span><span class="fill" style="max-width:34mm"></span></div>
+<div class="field"><span class="lab">A =</span><span class="fill"></span><span class="lab">B =</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Début</span><span class="fill" style="max-width:20mm"></span><span class="lab">Fin</span><span class="fill" style="max-width:20mm"></span><span class="lab">Durée avant l’accusation (min)</span><span class="fill" style="max-width:22mm"></span></div>
+
+<p class="q">Mise en place</p>
+<p style="margin:0"><span class="cb"></span>Paravent &nbsp; <span class="cb"></span>Tour à tour &nbsp; — Le dispositif a-t-il gêné ou fonctionné ?</p>
+<div class="line s"></div>
+
+<p class="q">Accusation</p>
+<div class="field"><span class="lab">Coupable désigné</span><span class="fill"></span><span class="lab">Essais</span><span class="fill" style="max-width:14mm"></span><span class="cb"></span>juste <span class="cb"></span>faux</div>
+<div class="field"><span class="lab">Élément décisif cité par A</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Élément décisif cité par B</span><span class="fill"></span></div>
+
+<p class="q">Sans l’autre, auriez-vous pu conclure ? <span class="mute" style="font-weight:400">(1 = impossible · 5 = sans problème)</span></p>
+<p style="margin:0">Joueur A <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span> &nbsp;&nbsp; Joueur B <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Difficulté ressentie</p>
+<p style="margin:0"><span class="cb"></span>Trop facile &nbsp; <span class="cb"></span>Juste bien &nbsp; <span class="cb"></span>Trop difficile &nbsp;&nbsp; Plaisir <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Où avez-vous bloqué ?</p>
+<p style="margin:0"><span class="cb"></span>Une règle &nbsp; <span class="cb"></span>Un indice ambigu &nbsp; <span class="cb"></span>Le vocabulaire &nbsp; <span class="cb"></span>Lecture du plan / des tableaux &nbsp; <span class="cb"></span>Se faire comprendre de l’autre &nbsp; <span class="cb"></span>Autre</p>
+
+<p class="q">Quelle phrase, quel mot ou quelle règle vous a fait hésiter ? <span class="mute" style="font-weight:400">(page et ligne)</span></p>
+<div class="line s"></div><div class="line s"></div>
+
+<p class="q">La page de vocabulaire a-t-elle suffi ? Quel terme a posé problème ?</p>
+<div class="line s"></div>
+<p class="q">Avez-vous réussi à vous décrire le plan à voix haute ? Combien de temps cela a-t-il pris ?</p>
+<div class="line s"></div>
+
+<p class="q">Envie de jouer l’affaire suivante ?</p>
+<p style="margin:0"><span class="cb"></span>Oui &nbsp; <span class="cb"></span>Non &nbsp; — Pourquoi ?</p>
+<div class="line s"></div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">21</span></div></div></section>
+<section class="page verso" id="p22" data-id="corrige_03"><p class="eyebrow">Corrigé · Affaire 03</p>
+<p class="verdict">Le voleur est Jonas.</p>
+<p class="mute" style="margin-bottom:2mm">Le sceau de la verrière · mécanique : chronologie à reconstituer</p>
+
+<div class="cols">
+  <div class="box" style="margin-top:0"><h3><span class="tag A">A</span>Éléments décisifs</h3><p>Les arrivées (heure de la réception) et les deux clichés (heure de l’appareil).</p></div>
+  <div class="box plain" style="margin-top:0"><h3><span class="tag">B</span>Éléments décisifs</h3><p>Les sorties (heure du compteur) et les <b>deux étalonnages</b> : l’appareil retarde de 4 min, le compteur avance de 4 min.</p></div>
+</div>
+
+<div class="step"><span class="n">1</span><div class="b"><b>Fenêtre du vol.</b> Appareil = réception − 4 min : cliché 1 à 21 h 51 → <b>21 h 55</b> (lettre là) ; cliché 2 à 22 h 02 → <b>22 h 06</b> (lettre partie).</div></div>
+<div class="step"><span class="n">2</span><div class="b"><b>Départs ramenés à la réception.</b> Compteur = réception + 4 min : on retranche 4 minutes aux heures du compteur.</div></div>
+<table class="t compact" style="margin-top:0">
+  <tr><th>Invité</th><th class="c">Arrivée (réception)</th><th class="c">Sortie lue (compteur)</th><th class="c">Sortie à l’heure réception</th></tr>
+  <tr><td class="k">Inès</td><td class="c">21 h 50</td><td class="c">22 h 02</td><td class="c"><b>21 h 58</b></td></tr>
+  <tr><td class="k">Jonas</td><td class="c">21 h 54</td><td class="c">22 h 07</td><td class="c"><b>22 h 03</b></td></tr>
+  <tr><td class="k">Karim</td><td class="c">22 h 01</td><td class="c">22 h 16</td><td class="c"><b>22 h 12</b></td></tr>
+  <tr><td class="k">Léa</td><td class="c">22 h 03</td><td class="c">22 h 13</td><td class="c"><b>22 h 09</b></td></tr>
+</table>
+<div class="step"><span class="n">3</span><div class="b"><b>Qui est seul, et quand ?</b> (barres sombres sur la frise)</div></div>
+<div class="figure" style="margin:0 0 1mm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="142mm" font-family="Inter, 'Liberation Sans', sans-serif"><rect x="243.28571428571428" y="26" width="221.57142857142856" height="134" fill="#ddd9d0" opacity="0.75"/><line x1="243.28571428571428" y1="20" x2="243.28571428571428" y2="162" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="464.85714285714283" y1="20" x2="464.85714285714283" y2="162" stroke="#1b1b1b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="243.28571428571428" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b1b1b">21 h 55 · lettre là</text><text x="464.85714285714283" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b1b1b">22 h 06 · lettre partie</text><text x="54" y="47" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Inès</text><line x1="62.0" y1="43" x2="626.0" y2="43" stroke="#e2e0da" stroke-width="1"/><rect x="142.57142857142856" y="36" width="161.14285714285717" height="14" rx="2" fill="#a6a39b"/><rect x="142.57142857142856" y="36" width="20.142857142857167" height="14" fill="#1b1b1b"/><rect x="162.71428571428572" y="36" width="20.14285714285714" height="14" fill="#1b1b1b"/><rect x="182.85714285714286" y="36" width="20.14285714285714" height="14" fill="#1b1b1b"/><rect x="203.0" y="36" width="20.14285714285714" height="14" fill="#1b1b1b"/><text x="54" y="77" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Jonas</text><line x1="62.0" y1="73" x2="626.0" y2="73" stroke="#e2e0da" stroke-width="1"/><rect x="223.14285714285714" y="66" width="181.2857142857143" height="14" rx="2" fill="#a6a39b"/><rect x="303.7142857142857" y="66" width="20.14285714285711" height="14" fill="#1b1b1b"/><rect x="323.85714285714283" y="66" width="20.142857142857167" height="14" fill="#1b1b1b"/><rect x="344.0" y="66" width="20.142857142857167" height="14" fill="#1b1b1b"/><text x="54" y="107" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Karim</text><line x1="62.0" y1="103" x2="626.0" y2="103" stroke="#e2e0da" stroke-width="1"/><rect x="364.14285714285717" y="96" width="221.5714285714285" height="14" rx="2" fill="#a6a39b"/><rect x="525.2857142857142" y="96" width="20.142857142857224" height="14" fill="#1b1b1b"/><rect x="545.4285714285714" y="96" width="20.14285714285711" height="14" fill="#1b1b1b"/><rect x="565.5714285714286" y="96" width="20.14285714285711" height="14" fill="#1b1b1b"/><text x="54" y="137" text-anchor="end" font-size="11" font-weight="700" fill="#1b1b1b">Léa</text><line x1="62.0" y1="133" x2="626.0" y2="133" stroke="#e2e0da" stroke-width="1"/><rect x="404.42857142857144" y="126" width="120.85714285714278" height="14" rx="2" fill="#a6a39b"/><line x1="62.0" y1="168" x2="62.0" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="102.28571428571428" y1="168" x2="102.28571428571428" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="102.28571428571428" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">21:48</text><line x1="142.57142857142856" y1="168" x2="142.57142857142856" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="182.85714285714286" y1="168" x2="182.85714285714286" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="182.85714285714286" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">21:52</text><line x1="223.14285714285714" y1="168" x2="223.14285714285714" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="263.42857142857144" y1="168" x2="263.42857142857144" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="263.42857142857144" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">21:56</text><line x1="303.7142857142857" y1="168" x2="303.7142857142857" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="344.0" y1="168" x2="344.0" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="344.0" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:00</text><line x1="384.2857142857143" y1="168" x2="384.2857142857143" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="424.57142857142856" y1="168" x2="424.57142857142856" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="424.57142857142856" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:04</text><line x1="464.85714285714283" y1="168" x2="464.85714285714283" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="505.14285714285717" y1="168" x2="505.14285714285717" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="505.14285714285717" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:08</text><line x1="545.4285714285714" y1="168" x2="545.4285714285714" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="585.7142857142857" y1="168" x2="585.7142857142857" y2="174" stroke="#1b1b1b" stroke-width="1"/><text x="585.7142857142857" y="186" text-anchor="middle" font-size="9" fill="#5a5a5a">22:12</text><line x1="626.0" y1="168" x2="626.0" y2="171" stroke="#1b1b1b" stroke-width="1"/><line x1="62.0" y1="168" x2="626.0" y2="168" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+<ul class="small" style="margin-bottom:1mm">
+  <li><b>Inès</b> est seule de 21 h 50 à 21 h 53 — <i>avant</i> le cliché 1 : la lettre est encore là.</li>
+  <li><b>Karim</b> est seul de 22 h 09 à 22 h 11 — <i>après</i> le cliché 2 : la lettre est déjà partie.</li>
+  <li><b>Léa</b> n’est jamais seule.</li>
+  <li><b>Jonas</b> est seul de 21 h 58 à 22 h 00, <b>entre les deux clichés</b> : c’est le voleur.</li>
+</ul>
+
+<div class="box" style="margin:1.5mm 0 0;padding:2.6mm 4mm">
+  <h3>Les pièges</h3>
+  <p class="small" style="margin:0">Sans aucun décalage, on accuse <b>Inès</b>. Si l’on corrige l’appareil mais pas le compteur, ou l’inverse, personne n’est seul au bon moment (ou deux invités le sont) : l’affaire se bloque. Les quatre conventions d’arrondi donnent le même résultat. Contrôle : <i>verification/rapport_verification.md</i>.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">22</span></div></div></section>
+<section class="page recto" id="p23" data-id="test_03"><p class="eyebrow">Fiche de test · Une par duo et par affaire</p>
+<h1 style="font-size:24pt">Affaire 03 · Le sceau de la verrière</h1>
+<div class="field" style="margin-top:3mm"><span class="lab">Duo (initiales)</span><span class="fill"></span><span class="lab">Date</span><span class="fill" style="max-width:34mm"></span></div>
+<div class="field"><span class="lab">A =</span><span class="fill"></span><span class="lab">B =</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Début</span><span class="fill" style="max-width:20mm"></span><span class="lab">Fin</span><span class="fill" style="max-width:20mm"></span><span class="lab">Durée avant l’accusation (min)</span><span class="fill" style="max-width:22mm"></span></div>
+
+<p class="q">Mise en place</p>
+<p style="margin:0"><span class="cb"></span>Paravent &nbsp; <span class="cb"></span>Tour à tour &nbsp; — Le dispositif a-t-il gêné ou fonctionné ?</p>
+<div class="line s"></div>
+
+<p class="q">Accusation</p>
+<div class="field"><span class="lab">Coupable désigné</span><span class="fill"></span><span class="lab">Essais</span><span class="fill" style="max-width:14mm"></span><span class="cb"></span>juste <span class="cb"></span>faux</div>
+<div class="field"><span class="lab">Élément décisif cité par A</span><span class="fill"></span></div>
+<div class="field"><span class="lab">Élément décisif cité par B</span><span class="fill"></span></div>
+
+<p class="q">Sans l’autre, auriez-vous pu conclure ? <span class="mute" style="font-weight:400">(1 = impossible · 5 = sans problème)</span></p>
+<p style="margin:0">Joueur A <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span> &nbsp;&nbsp; Joueur B <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Difficulté ressentie</p>
+<p style="margin:0"><span class="cb"></span>Trop facile &nbsp; <span class="cb"></span>Juste bien &nbsp; <span class="cb"></span>Trop difficile &nbsp;&nbsp; Plaisir <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></p>
+
+<p class="q">Où avez-vous bloqué ?</p>
+<p style="margin:0"><span class="cb"></span>Une règle &nbsp; <span class="cb"></span>Un indice ambigu &nbsp; <span class="cb"></span>Le vocabulaire &nbsp; <span class="cb"></span>Lecture du plan / des tableaux &nbsp; <span class="cb"></span>Se faire comprendre de l’autre &nbsp; <span class="cb"></span>Autre</p>
+
+<p class="q">Quelle phrase, quel mot ou quelle règle vous a fait hésiter ? <span class="mute" style="font-weight:400">(page et ligne)</span></p>
+<div class="line s"></div><div class="line s"></div>
+
+<p class="q">Avez-vous utilisé la frise ? Les décalages d’horloge ont-ils été compris du premier coup (sens du décalage) ?</p>
+<div class="line s"></div>
+<p class="q">Avez-vous d’abord accusé quelqu’un à tort ? Qui, et pourquoi ?</p>
+<div class="line s"></div>
+
+<p class="q">Envie de jouer l’affaire suivante ?</p>
+<p style="margin:0"><span class="cb"></span>Oui &nbsp; <span class="cb"></span>Non &nbsp; — Pourquoi ?</p>
+<div class="line s"></div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">23</span></div></div></section>
+<section class="page verso" id="p24" data-id="bilan"><p class="eyebrow">Bilan du prototype · À remplir après les trois affaires</p>
+<h1 style="font-size:24pt">Votre avis sur Chambre 217</h1>
+<div class="field" style="margin-top:3mm"><span class="lab">Duo (initiales)</span><span class="fill"></span><span class="lab">Âge approx.</span><span class="fill" style="max-width:24mm"></span></div>
+<div class="field"><span class="lab">Vous jouez habituellement à</span><span class="fill"></span></div>
+
+<p class="q">Classez les trois affaires de la plus à la moins plaisante</p>
+<div class="line s"></div>
+
+<p class="q">Le principe « un livre, deux dossiers, un paravent »</p>
+<p style="margin:0">Confort de lecture <span class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span> &nbsp;&nbsp; Impression d’avoir vu l’autre page <span class="cb"></span>jamais <span class="cb"></span>parfois <span class="cb"></span>souvent</p>
+<div class="line s"></div>
+
+<p class="q">Avez-vous eu le sentiment d’être <i>tous les deux</i> indispensables ?</p>
+<div class="line s"></div>
+
+<p class="q">L’ordre des affaires (facile → plus dur) vous a-t-il paru bon ?</p>
+<div class="line s"></div>
+
+<p class="q">Une affaire donnerait-elle envie d’en jouer neuf autres ? Laquelle, et qu’en attendriez-vous ?</p>
+<div class="line s"></div><div class="line s"></div>
+
+<p class="q">Ce qu’il faut absolument changer avant d’écrire la suite</p>
+<div class="line s"></div><div class="line s"></div>
+
+<p class="q">Format de livre imaginé</p>
+<p style="margin:0"><span class="cb"></span>Poche &nbsp; <span class="cb"></span>A5 &nbsp; <span class="cb"></span>Plus grand &nbsp; — Prix que vous jugeriez juste : <span style="display:inline-block;width:28mm;border-bottom:1px solid #8d8a83">&nbsp;</span></p><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">24</span></div></div></section>
+<section class="page recto" id="p25" data-id="notes"><p class="eyebrow">Notes libres</p>
+<h1 style="font-size:24pt">Remarques, idées, ratés</h1>
+<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">25</span></div></div></section>
+<section class="page verso" id="p26" data-id="dos"><div style="margin-top:85mm;text-align:center">
+  <p class="eyebrow" style="text-align:center">Chambre 217</p>
+  <p class="cit" style="font-size:14pt;max-width:110mm;margin:0 auto">Merci d’avoir joué. Rapportez ce prototype, ses taches de crayon et vos fiches : elles décideront des neuf prochaines affaires.</p>
+</div><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Prototype V2</span><span class="num">26</span></div></div></section></body></html>

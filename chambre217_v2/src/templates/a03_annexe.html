@@ -1,0 +1,24 @@
+<p class="eyebrow">Affaire 03 · Pour les deux joueurs</p>
+<h1>La frise de la soirée</h1>
+<p class="chapo">Les quatre invités : <b>Inès</b>, <b>Jonas</b>, <b>Karim</b> et <b>Léa</b>.</p>
+
+<h2>Frise à remplir au crayon (heure de la réception)</h2>
+<p class="mute small">Une case = une minute. Noircissez les minutes de présence de chaque invité, puis comptez les présents dans la dernière ligne. Marquez par un trait la fenêtre du vol.</p>
+{% set debut = 21*60+45 %}
+<table class="grid frise">
+  <tr><th class="n"></th>{% for g in range(7) %}{% set m = debut + g*5 %}<th colspan="5">{{ m//60 }}:{{ '%02d' % (m%60) }}</th>{% endfor %}</tr>
+  {% for nom in A03.invites %}
+  <tr><td class="n"><b>{{ nom }}</b></td>{% for i in range(35) %}<td class="{{ 'five' if i%5==0 else '' }}"></td>{% endfor %}</tr>
+  {% endfor %}
+  <tr><td class="n"><b>Présents</b></td>{% for i in range(35) %}<td class="{{ 'five' if i%5==0 else '' }}"></td>{% endfor %}</tr>
+  <tr><td class="n"><b>Fenêtre du vol</b></td>{% for i in range(35) %}<td class="{{ 'five' if i%5==0 else '' }}"></td>{% endfor %}</tr>
+</table>
+
+<h2>Aide-mémoire pour convertir les heures</h2>
+<div class="box plain">
+  <p>Si une horloge <b>avance</b> de 3 minutes sur la réception, elle affiche 22 h 05 quand la réception affiche 22 h 02 : pour revenir à l’heure de la réception, <b>retranchez 3 minutes</b>.</p>
+  <p>Si elle <b>retarde</b> de 3 minutes, elle affiche 22 h 00 quand la réception affiche 22 h 03 : <b>ajoutez 3 minutes</b>.</p>
+</div>
+
+<h2>Notes</h2>
+<div class="line"></div><div class="line"></div><div class="line"></div>

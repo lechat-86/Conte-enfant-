@@ -1,0 +1,19 @@
+<div class="tab A">A</div>
+<p class="eyebrow">Affaire 01 &nbsp;/&nbsp; Dossier A</p>
+<div class="secret">Pour le joueur A seulement</div>
+<h1>{{ A01.titre }}</h1>
+<p class="chapo">Vous détenez les déclarations des cinq membres du personnel, recueillies séparément par la police.</p>
+
+<h2>Déclarations pour 23 h 14</h2>
+<p>Chacun a été interrogé seul, sans connaître ce que disaient les autres.</p>
+<table class="t">
+  <tr><th style="width:26mm">Nom</th><th>Déclaration</th></tr>
+  {% for d in A01.declarations %}
+  <tr><td class="k">{{ d.qui }}</td><td class="cit">« {{ d.texte }} »</td></tr>
+  {% endfor %}
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Les innocents disent la vérité, le voleur peut mentir. À vous de décrire ces déclarations à votre partenaire — et de réfléchir à ce qu’elles impliquent <i>entre elles</i>.</p>
+</div>

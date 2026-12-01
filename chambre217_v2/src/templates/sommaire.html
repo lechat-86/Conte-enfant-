@@ -1,0 +1,30 @@
+<p class="eyebrow">Règles du jeu · 3/3</p>
+<h1>Choisir une affaire</h1>
+<p class="chapo">Les affaires sont indépendantes. Nous vous conseillons de les jouer dans l’ordre.</p>
+
+<table class="t">
+  <tr><th>N°</th><th>Affaire</th><th>Ce qu’on y travaille</th><th class="c">Niveau</th><th class="c">Durée</th></tr>
+  <tr><td class="k">01</td><td><b>{{ A01.titre }}</b></td><td>Un alibi à vérifier</td><td class="c">●○○</td><td class="c">15–20 min</td></tr>
+  <tr><td class="k">02</td><td><b>{{ A02.titre }}</b></td><td>Un plan à recouper</td><td class="c">●●○</td><td class="c">20–30 min</td></tr>
+  <tr><td class="k">03</td><td><b>{{ A03.titre }}</b></td><td>Une chronologie à reconstituer</td><td class="c">●●○</td><td class="c">20–30 min</td></tr>
+</table>
+
+<h2>Où trouver quoi</h2>
+<table class="t compact">
+  <tr><th>Affaire</th><th class="c">Présentation</th><th class="c">Dossier A (recto)</th><th class="c">Dossier B (verso)</th><th class="c">Corrigé</th><th class="c">Fiche de test</th></tr>
+  <tr><td class="k">01</td><td class="c">p. {{ P.a01_brief }}</td><td class="c">p. {{ P.a01_A }}</td><td class="c">p. {{ P.a01_B }}</td><td class="c">p. {{ P.corrige_01 }}</td><td class="c">p. {{ P.test_01 }}</td></tr>
+  <tr><td class="k">02</td><td class="c">p. {{ P.a02_brief }}</td><td class="c">p. {{ P.a02_A }}</td><td class="c">p. {{ P.a02_B }}</td><td class="c">p. {{ P.corrige_02 }}</td><td class="c">p. {{ P.test_02 }}</td></tr>
+  <tr><td class="k">03</td><td class="c">p. {{ P.a03_brief }}</td><td class="c">p. {{ P.a03_A }}</td><td class="c">p. {{ P.a03_B }}</td><td class="c">p. {{ P.corrige_03 }}</td><td class="c">p. {{ P.test_03 }}</td></tr>
+</table>
+
+<h2>Votre verdict</h2>
+<table class="t compact">
+  <tr><td class="k stars">★★★</td><td><b>Affaire classée</b> — bon coupable, avec un élément décisif de chaque dossier.</td></tr>
+  <tr><td class="k stars">★★☆</td><td><b>Piste juste</b> — bon coupable, mais une preuve manque ou n’est citée que par un seul joueur.</td></tr>
+  <tr><td class="k stars">★☆☆</td><td><b>Dossier rouvert</b> — mauvais coupable. Reprenez vos dossiers ensemble : vous avez droit à une seconde accusation avant d’ouvrir le corrigé.</td></tr>
+</table>
+
+<div class="box">
+  <h3>Au fil de la partie</h3>
+  <p>Notez l’heure de début et de fin : le temps de résolution est une donnée essentielle du test. N’ouvrez les corrigés qu’<b>après</b> votre accusation.</p>
+</div>

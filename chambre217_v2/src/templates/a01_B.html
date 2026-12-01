@@ -1,0 +1,22 @@
+<div class="tab B">B</div>
+<p class="eyebrow">Affaire 01 &nbsp;/&nbsp; Dossier B</p>
+<div class="secret">Pour le joueur B seulement</div>
+<h1>{{ A01.titre }}</h1>
+<p class="chapo">Vous détenez les relevés de la veilleuse de nuit : ce que les installations de l’hôtel ont réellement enregistré à 23 h 14.</p>
+
+<h2>Relevés par lieu</h2>
+<p>Ces relevés sont certains.</p>
+<table class="t">
+  <tr><th style="width:28mm">Lieu</th><th>Ce qui a été enregistré</th></tr>
+  {% for v in A01.verifications %}
+  <tr><td class="k">{{ v.lieu }}</td><td>{{ v.texte }}</td></tr>
+  {% endfor %}
+  {% for s in A01.sans_preuve %}
+  <tr><td class="k">{{ s.lieu }}</td><td>{{ s.texte }}</td></tr>
+  {% endfor %}
+</table>
+
+<div class="box">
+  <h3>Rappel</h3>
+  <p>Vous ne connaissez pas les déclarations du personnel. Interrogez votre partenaire : <i>qui prétend être où ?</i> — puis confrontez ses réponses à vos relevés.</p>
+</div>

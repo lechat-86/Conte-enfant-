@@ -1,0 +1,152 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Chambre 217 — Guide du testeur</title><style>/* CHAMBRE 217 — V2 — feuille de style d'impression (A4, noir et blanc).
+   Pour un autre format de livre : changer --largeur / --hauteur ci-dessous et @page. */
+@page { size: 210mm 297mm; margin: 0; }
+:root {
+  --largeur: 210mm; --hauteur: 297mm;
+  --ink: #1b1b1b; --mute: #55524c; --line: #bdbab3; --tint: #f0eee9; --tint2: #e4e1da;
+  --serif: "Bitstream Charter", "Charter", "Liberation Serif", Georgia, serif;
+  --sans: "Inter", "Liberation Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: var(--sans); font-size: 11.2pt; line-height: 1.5; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { position: relative; width: var(--largeur); height: var(--hauteur); overflow: hidden; page-break-after: always; break-after: page; padding: 19mm 18mm 26mm 18mm; }
+.page.recto { padding-left: 23mm; padding-right: 17mm; }
+.page.verso { padding-left: 17mm; padding-right: 23mm; }
+
+.eyebrow { font-size: 8.2pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--mute); margin: 0 0 5mm; }
+h1 { font-family: var(--serif); font-weight: 700; font-size: 29pt; line-height: 1.08; margin: 0 0 3.5mm; letter-spacing: -.01em; }
+h1.xl { font-size: 54pt; letter-spacing: -.02em; }
+.chapo { font-size: 11.8pt; color: #3a3935; margin: 0 0 6mm; max-width: 150mm; }
+h2 { font-size: 12.4pt; font-weight: 700; margin: 6.5mm 0 2mm; letter-spacing: .005em; }
+h3 { font-size: 10pt; font-weight: 700; margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
+p { margin: 0 0 2.6mm; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 5mm 0 2mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin: 0 0 1.4mm; }
+.mute { color: var(--mute); }
+.small { font-size: 9pt; }
+.nb { white-space: nowrap; }
+
+/* pied de page */
+.foot { position: absolute; left: 0; right: 0; bottom: 11mm; font-size: 7.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.foot .in { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 2.6mm; }
+.recto .foot { left: 23mm; right: 17mm; } .verso .foot { left: 17mm; right: 23mm; }
+.verso .foot .in { flex-direction: row-reverse; }
+.foot .num { font-size: 9.5pt; color: var(--ink); letter-spacing: .04em; }
+
+/* languette A / B sur le bord extérieur */
+.tab { position: absolute; top: 22mm; width: 9mm; height: 34mm; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17pt; font-family: var(--serif); }
+.recto .tab { right: 0; border-radius: 3mm 0 0 3mm; } .verso .tab { left: 0; border-radius: 0 3mm 3mm 0; }
+.tab.A { background: var(--ink); color: #fff; }
+.tab.B { background: #fff; color: var(--ink); border: 1.6px solid var(--ink); }
+.recto .tab.B { border-right: 0; } .verso .tab.B { border-left: 0; }
+.badge { display: inline-flex; align-items: center; justify-content: center; width: 11mm; height: 11mm; border-radius: 50%; font-family: var(--serif); font-weight: 800; font-size: 16pt; vertical-align: middle; margin-right: 3mm; }
+.badge.A { background: var(--ink); color: #fff; } .badge.B { background: #fff; color: var(--ink); border: 1.8px solid var(--ink); }
+.secret { display: inline-block; border: 1.4px solid var(--ink); border-radius: 1.2mm; padding: .7mm 2.4mm; font-size: 7.8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4mm; }
+
+/* tableaux */
+table.t { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 10.6pt; }
+table.t th { background: #232323; color: #fff; text-align: left; font-weight: 600; font-size: 8.8pt; letter-spacing: .04em; padding: 2.1mm 3mm; }
+table.t td { padding: 2.5mm 3mm; vertical-align: top; border-bottom: 1px solid #e7e4de; }
+table.t tr:nth-child(even) td { background: var(--tint); }
+table.t td.k { font-weight: 700; white-space: nowrap; }
+table.t.compact td { padding: 1.7mm 3mm; }
+table.t td.c, table.t th.c { text-align: center; }
+
+/* encadrés */
+.box { background: var(--tint); border-left: 1.2mm solid var(--ink); padding: 3.6mm 4.5mm; margin: 4mm 0; border-radius: 0 1.5mm 1.5mm 0; }
+.box.plain { background: #fff; border: 1.2px solid var(--ink); border-left-width: 1.2mm; }
+.box h2, .box h3 { margin-top: 0; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.cols { display: flex; gap: 6mm; } .cols > div { flex: 1; }
+.cols.g3 > div { flex: 1; }
+
+/* cases à cocher, lignes à remplir */
+.cb { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1.2px solid var(--ink); border-radius: .6mm; vertical-align: -0.6mm; margin-right: 1.6mm; }
+.line { border-bottom: 1px solid #8d8a83; height: 8mm; margin: 0; }
+.line.s { height: 7mm; }
+.field { display: flex; align-items: flex-end; gap: 2mm; margin: 0 0 1.6mm; }
+.field .lab { font-weight: 600; white-space: nowrap; }
+.field .fill { flex: 1; border-bottom: 1px solid #8d8a83; height: 5.6mm; }
+.q { font-weight: 700; margin: 4.5mm 0 0; }
+.scale { display: inline-flex; gap: 3mm; margin-left: 2mm; vertical-align: middle; }
+.scale span { width: 6mm; height: 6mm; border: 1.2px solid var(--ink); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 8.5pt; font-weight: 700; }
+
+/* grille à remplir */
+table.grid { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; }
+table.grid th { font-size: 8.4pt; font-weight: 700; padding: 1.8mm 1mm; border: 1px solid var(--ink); background: var(--tint2); text-align: center; }
+table.grid td { border: 1px solid var(--ink); height: 8.2mm; text-align: center; font-size: 9.5pt; }
+table.grid td.n { text-align: left; font-weight: 700; padding-left: 2.4mm; background: #fff; white-space: nowrap; }
+table.frise td { width: 4.1mm; height: 7.6mm; border: 1px solid #9c9890; padding: 0; }
+table.frise td.five { border-left: 1.6px solid var(--ink); }
+table.frise th { font-size: 6.6pt; padding: 1mm 0; border: 0; background: none; text-align: left; font-weight: 600; white-space: nowrap; }
+table.frise td.n { width: 27mm; white-space: nowrap; border: 0; border-bottom: 1px solid #ccc; }
+
+.cit { font-family: var(--serif); font-style: italic; font-size: 11.2pt; }
+.verdict { font-family: var(--serif); font-size: 20pt; font-weight: 700; margin: 0 0 3mm; }
+.step { display: flex; gap: 3.2mm; margin: 0 0 2.6mm; }
+.step .n { flex: 0 0 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 9pt; display: inline-flex; align-items: center; justify-content: center; margin-top: .4mm; }
+.step .b { flex: 1; }
+.tag { display: inline-block; font-size: 7.6pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .5mm 2mm; border: 1.2px solid var(--ink); border-radius: 1mm; margin-right: 1.5mm; vertical-align: .3mm; }
+.tag.A { background: var(--ink); color: #fff; }
+.figure { text-align: center; margin: 3mm 0; }
+.figure svg { max-width: 100%; height: auto; }
+.legend { font-size: 8.6pt; color: var(--mute); }
+.stars { letter-spacing: .12em; font-family: "DejaVu Sans", var(--sans); }
+.nopage { display: none; }
+body{font-size:9.7pt;line-height:1.42} h1{font-size:23pt} h2{font-size:11pt;margin:4.5mm 0 1.6mm}
+table.t{font-size:9.1pt} table.t td{padding:1.5mm 2.6mm} table.t th{padding:1.6mm 2.6mm} .chapo{font-size:10.5pt;margin-bottom:3mm}
+table.grid td{height:6.4mm} li{margin-bottom:.9mm} .page{padding-top:15mm}</style></head><body><section class="page recto" id="p1" data-id="guide1"><p class="eyebrow">Guide du testeur · Réservé à l’animateur (contient les solutions)</p>
+<h1>Tester Chambre 217 V2</h1>
+<p class="chapo">Avant d’écrire les neuf autres affaires, ce test doit répondre à cinq questions.</p>
+<table class="t compact">
+  <tr><td class="k">1</td><td><b>Le dispositif physique</b> (un livre, deux dossiers, un paravent) fonctionne-t-il vraiment à deux, sans spoiler visuel ?</td></tr>
+  <tr><td class="k">2</td><td><b>Les règles</b> sont-elles comprises sans aide ? Quel terme, quelle règle d’or fait hésiter ?</td></tr>
+  <tr><td class="k">3</td><td><b>Chaque solution est-elle perçue comme juste</b> (unique, découlant des seuls indices) ?</td></tr>
+  <tr><td class="k">4</td><td><b>Les deux joueurs sont-ils indispensables</b> ? Un joueur a-t-il tout résolu seul, ou s’est-il ennuyé ?</td></tr>
+  <tr><td class="k">5</td><td><b>Les trois mécaniques</b> (alibi, plan, chronologie) donnent-elles trois sensations différentes ? Quelle courbe de difficulté ?</td></tr>
+</table>
+
+<h2>Protocole (5 duos d’adultes au minimum, n’ayant jamais vu le livre)</h2>
+<ol>
+  <li>Imprimer en A4 recto verso (bord long). Contrôler que A et B sont bien au recto et au verso de la même feuille.</li>
+  <li>Laisser lire les règles seuls. <b>Ne rien expliquer.</b> Répondre uniquement : « C’est écrit dans le livre. »</li>
+  <li>Chronométrer chaque affaire jusqu’à la première accusation. Noter les blocages et ce qui est dit à voix haute.</li>
+  <li>Donner un coup de pouce seulement après <b>15 minutes</b> de blocage, dans l’ordre ci-dessous, en notant le niveau donné.</li>
+  <li>Faire remplir la fiche après chaque affaire, puis 5 minutes d’entretien : <i>« Quel a été le moment où vous avez compris ? »</i></li>
+</ol>
+
+<h2>Coups de pouce (un par un, dans l’ordre)</h2>
+<table class="t compact">
+  <tr><th>Affaire</th><th>Niveau 1 · question</th><th>Niveau 2 · piste</th><th>Niveau 3 · quasi-solution</th></tr>
+  <tr><td class="k">01</td><td>« Que dit chaque dossier de Bastien et Clara ? »</td><td>« Et si Bastien était le voleur : que dirait Clara ? »</td><td>« Bastien et Clara sont hors de cause. Qui les relevés B écartent-ils aussi ? »</td></tr>
+  <tr><td class="k">02</td><td>« Quelle chaise touche la vitrine ? »</td><td>« Placez Farah, puis Gabriel. »</td><td>« Farah est en 5, Gabriel en 6. Qui est en face de Gabriel ? »</td></tr>
+  <tr><td class="k">03</td><td>« Toutes les horloges disent-elles la même heure ? »</td><td>« L’appareil retarde de 4 min, le compteur avance de 4 min : refaites les heures. »</td><td>« Qui est seul dans la verrière entre 21 h 55 et 22 h 06 ? »</td></tr>
+</table><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Guide du testeur</span><span class="num">1</span></div></div></section>
+<section class="page verso" id="p2" data-id="guide2"><p class="eyebrow">Guide du testeur · Réservé à l’animateur</p>
+<h1>Grille d’observation</h1>
+<p class="chapo">Une ligne par duo et par affaire. Les cibles sont indicatives : elles servent de référence pour décider de la suite.</p>
+<table class="grid">
+  <tr><th style="width:18mm">Duo</th><th style="width:14mm">Aff.</th><th>Durée (min)</th><th>Essais</th><th>Coups de pouce (niveau)</th><th>Page montrée à l’autre ?</th><th>Moment du déclic</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+
+<h2>Ce qu’il faut surveiller, affaire par affaire</h2>
+<table class="t compact">
+  <tr><th style="width:24mm">Affaire</th><th>Cible</th><th>Risques à observer</th></tr>
+  <tr><td class="k">01 Alibi</td><td>15–20 min<br>Déclic : « l’alibi croisé les innocente »</td><td>Soupçon persistant sur Bastien/Clara · règle « les innocents ne mentent jamais » mal comprise · frustration de trouver Dorian <i>par élimination</i> (jamais directement démenti)</td></tr>
+  <tr><td class="k">02 Plan</td><td>20–30 min<br>Déclic : « seule la chaise 3 atteint la vitrine »</td><td>Description orale du plan (A) trop longue ou imprécise · « la plus proche de la porte » · « côté fenêtre » compris à l’envers · tentative de regarder la page de l’autre pour voir le plan</td></tr>
+  <tr><td class="k">03 Chrono</td><td>20–30 min<br>Déclic : « Inès est seule, mais avant le vol »</td><td><b>Sens des décalages</b> (retrancher ou ajouter) · frise non utilisée · accusation d’Inès par lecture brute · arrondis de minute</td></tr>
+</table>
+
+<h2>Critères pour passer aux neuf autres affaires</h2>
+<ul>
+  <li>Au moins <b>4 duos sur 5</b> trouvent le coupable de chaque affaire, avec un élément décisif de chaque dossier.</li>
+  <li>Durées médianes dans la cible. Aucune affaire à plus de <b>40 minutes</b>.</li>
+  <li>Note « Sans l’autre, auriez-vous pu conclure ? » : <b>2 ou moins</b> en moyenne (les deux sont indispensables).</li>
+  <li>Moins d’<b>une</b> hésitation de règle ou de vocabulaire par affaire.</li>
+  <li>Au moins <b>4 duos sur 5</b> sont à l’aise avec le paravent, ou avec la variante « tour à tour », sans voir la page de l’autre.</li>
+  <li>Au moins une affaire <b>donne envie</b> d’en jouer d’autres (fiche bilan).</li>
+</ul>
+<p class="mute small">Si la mécanique « plan » ou « chronologie » dépasse la cible de durée ou génère des erreurs de lecture, réduire le nombre de données avant de décliner la mécanique sur les affaires suivantes.</p><div class="foot"><div class="in"><span>Chambre 217 &nbsp;/&nbsp; Feuille Volante Éditions &nbsp;·&nbsp; Guide du testeur</span><span class="num">2</span></div></div></section></body></html>

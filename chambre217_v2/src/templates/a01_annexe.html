@@ -1,0 +1,23 @@
+<p class="eyebrow">Affaire 01 · Pour les deux joueurs</p>
+<h1>Le personnel de nuit</h1>
+<table class="t">
+  <tr><th>Nom</th><th>Fonction</th></tr>
+  {% for nom, fonction in A01.suspects %}
+  <tr><td class="k">{{ nom }}</td><td>{{ fonction }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Les cinq lieux possibles à 23 h 14</h2>
+<p>Le <b>bar</b>, la <b>cuisine</b>, la <b>lingerie</b>, la <b>réception</b> et… l’<b>étage</b>.</p>
+
+<h2>Qui était où ? (à remplir au crayon)</h2>
+<p class="mute small">Cochez ce qui est certain, barrez ce qui est impossible. Une seule personne se trouve à l’étage.</p>
+<table class="grid">
+  <tr><th></th>{% for l in A01.lieux %}<th>{{ l }}</th>{% endfor %}</tr>
+  {% for nom, f in A01.suspects %}
+  <tr><td class="n">{{ nom }}</td>{% for l in A01.lieux %}<td></td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+
+<h2>Notes</h2>
+<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
