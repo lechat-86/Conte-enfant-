@@ -24,7 +24,7 @@ Faits déduits du plan dessiné (coordonnées de data.py) :
 - chaise la plus proche de la porte : 1 (marge 0.89 m sur la 2e)
 - chaise la plus proche de la fenêtre : 6 (marge 0.89 m)
 - chaise(s) avec le pupitre dans le dos : [5]
-- distances chaise -> vitrine (m) : 1:3.6, 2:2.2, 3:0.8, 4:3.9, 5:2.6, 6:1.6
+- distances centre de chaise -> ouverture de la vitrine (m) : 1:3.6, 2:2.2, 3:0.8, 4:3.9, 5:2.6, 6:1.6
 - chaise(s) à portée de bras (<= 1.0 m) : [3]
   [OK]  une seule chaise atteint la vitrine
   [OK]  « la plus proche » est sans ambiguïté (marge > 0,5 m)

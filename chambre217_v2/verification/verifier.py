@@ -104,7 +104,8 @@ def plan_vrai():
         dans_le_dos = (pup["y0"] > y) if rangee(c) == "sud" else (pup["y1"] < y)
         recouvre = not (pup["x1"] < x - W or pup["x0"] > x + W)
         if dans_le_dos and recouvre: derriere.append(c)
-    portee = {c: dist_rect(CH[c], A02["vitrine"]) for c in CH}
+    ouv = A02["ouverture"]
+    portee = {c: math.hypot(CH[c][0] - ouv["x"], CH[c][1] - min(max(CH[c][1], ouv["y0"]), ouv["y1"])) for c in CH}   # centre de chaise -> OUVERTURE de la vitrine
     atteignables = [c for c in CH if portee[c] <= A02["portee_bras"]]
     return dict(porte=plus_porte[0], fenetre=plus_fen[0], marge_porte=marge_porte, marge_fen=marge_fen,
                 pupitre=derriere, portee=portee, atteignables=atteignables,
@@ -156,7 +157,7 @@ def verif_02():
     out(f"- chaise la plus proche de la porte : {pv['porte']} (marge {pv['marge_porte']:.2f} m sur la 2e)")
     out(f"- chaise la plus proche de la fenêtre : {pv['fenetre']} (marge {pv['marge_fen']:.2f} m)")
     out(f"- chaise(s) avec le pupitre dans le dos : {pv['pupitre']}")
-    out("- distances chaise -> vitrine (m) : " + ", ".join(f"{c}:{d:.1f}" for c, d in pv["portee"].items()))
+    out("- distances centre de chaise -> ouverture de la vitrine (m) : " + ", ".join(f"{c}:{d:.1f}" for c, d in pv["portee"].items()))
     out(f"- chaise(s) à portée de bras (<= {A02['portee_bras']} m) : {pv['atteignables']}")
     check(len(pv["atteignables"]) == 1, "une seule chaise atteint la vitrine")
     check(pv["marge_porte"] > 0.5 and pv["marge_fen"] > 0.5, "« la plus proche » est sans ambiguïté (marge > 0,5 m)")

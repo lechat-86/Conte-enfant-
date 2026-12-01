@@ -64,6 +64,23 @@ for aff in AFF:
     check("joueur a" not in tb and "joueur_a" not in tb and "solution" not in tb.replace("fichier solution", ""), f"[{aff}] le dossier B ne mentionne ni le fichier de A ni la solution")
     check(not any(j in tb or j in ta or j in ts for x in autres for j in TOK_A[x] + TOK_B[x]), f"[{aff}] aucun indice des autres affaires dans ses trois fichiers")
     check(not any(p in ta or p in tb or p in ts for p in PAPIER), f"[{aff}] aucun renvoi au papier (recto, verso, paravent, pages)")
+print("\n4. Corrections V2.1 (dernière série)")
+def lire(aff, r): return texte(chemin(aff, r))
+check("j'étais au comptoir du bar" in lire("01", "Joueur_A"), "01 A : « J'étais au comptoir du bar. »")
+check(not any("seule au comptoir" in texte(f) for f in fichiers), "01 : « seule au comptoir » n'apparaît plus nulle part")
+check("ouverture de la vitrine" in lire("02", "Joueur_A") and "du centre de chaque chaise jusqu'à l'ouverture" in lire("02", "Joueur_A"), "02 A : distances mesurées du centre de chaque chaise jusqu'à l'ouverture de la vitrine")
+b2 = lire("02", "Joueur_B")
+check("j'ai vu les participants rester assis" in b2 and "casque" not in b2 and "bruit" not in b2, "02 B : le technicien a vu les participants rester assis (plus d'argument sur le bruit des chaises)")
+for r in ("Joueur_A", "Joueur_B"):
+    t3 = lire("03", r)
+    check("depuis l'extérieur" in t3 and "sans surveiller la pièce en continu" in t3, f"03 {r[-1]} : photographe à l'extérieur, sans surveiller la pièce en continu")
+    check("sous l'œil d'un photographe" not in t3, f"03 {r[-1]} : plus de « sous l'œil d'un photographe »")
+for aff in AFF:
+    for r in ("Joueur_A", "Joueur_B"):
+        t = lire(aff, r)
+        check("absente à partir de 21 h 58" in t and "la règle propre à l'affaire prime" in t, f"{aff} {r[-1]} : règle des horaires « absente à partir de 21 h 58 » + règle propre prioritaire")
+tcs = texte(fichiers[0])
+check("estimations" in tcs and "premier test réel" in tcs and "durée estimée" in tcs, "Commencer ici : durées données comme estimations jusqu'au premier test réel")
 tc = texte(fichiers[0])
 check(not any(m in tc for m in MARQ_SOL), "Commencer ici : aucune solution")
 check(not any(j in tc for aff in AFF for j in TOK_A[aff] + TOK_B[aff]), "Commencer ici : aucun indice")

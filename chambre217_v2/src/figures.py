@@ -12,6 +12,12 @@ def _rect_dist_point(p, r):
     return (cx, cy), math.hypot(p[0] - cx, p[1] - cy)
 
 
+def dist_ouverture(p, ouv):
+    """Distance du point p (centre de chaise) à l'ouverture de la vitrine (segment vertical)."""
+    cy = min(max(p[1], ouv["y0"]), ouv["y1"])
+    return math.hypot(p[0] - ouv["x"], p[1] - cy)
+
+
 def plan_svg(placement=None, surligne=None, cotes=False, largeur_mm=170):
     """Plan de la salle d'écoute. placement={chaise: nom} pour le corrigé."""
     S = 18.0          # px par mètre (viewBox) -> on laisse le SVG se redimensionner

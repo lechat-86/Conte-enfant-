@@ -23,8 +23,8 @@ A01 = {
     "lieux": ["Bar", "Cuisine", "Lingerie", "Réception", "Étage"],
     # Déclarations (dossier A). "avec" = compagnon cité ; "seul" = affirme être seul(e)
     "declarations": [
-        {"qui": "Agathe",  "lieu": "Bar",       "avec": None,     "seul": True,
-         "texte": "J’étais au bar, seule au comptoir."},
+        {"qui": "Agathe",  "lieu": "Bar",       "avec": None,     "seul": False,
+         "texte": "J’étais au comptoir du bar."},
         {"qui": "Bastien", "lieu": "Cuisine",   "avec": "Clara",  "seul": False,
          "texte": "J’étais en cuisine avec Clara."},
         {"qui": "Clara",   "lieu": "Cuisine",   "avec": "Bastien", "seul": False,
@@ -70,6 +70,8 @@ A02 = {
     "fenetre":  {"mur": "est",   "centre": (9.0, 4.6), "y0": 4.0, "y1": 5.2},
     "pupitre":  {"x0": 3.9, "y0": 5.3, "x1": 5.1, "y1": 5.9},
     "vitrine":  {"x0": 6.7, "y0": 1.4, "x1": 7.5, "y1": 2.6},
+    # Ouverture de la vitrine = sa face ouest (côté table), trait épais sur le plan : segment x = 6.7, y de 1.4 à 2.6
+    "ouverture": {"x": 6.7, "y0": 1.4, "y1": 2.6},
     "portee_bras": 1.0,   # mètres, du centre de la chaise
     "participants": [
         ("Émile",   "ingénieur du son"),

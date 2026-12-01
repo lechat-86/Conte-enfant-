@@ -31,7 +31,7 @@ env = Environment(loader=FileSystemLoader(os.path.join(ICI, "templates_num")),
                   autoescape=False, trim_blocks=True, lstrip_blocks=True)
 CSS = open(os.path.join(ICI, "style_num.css"), encoding="utf-8").read()
 
-dist_vitrine = {c: figures._rect_dist_point(xy, data.A02["vitrine"])[1]
+dist_vitrine = {c: figures.dist_ouverture(xy, data.A02["ouverture"])
                 for c, xy in data.A02["chaises"].items()}
 CTX = dict(A01=data.A01, A02=data.A02, A03=data.A03, hm=data.hm, dist_vitrine=dist_vitrine,
            virg=lambda x, nd=1: ("%.*f" % (nd, x)).replace(".", ","),
