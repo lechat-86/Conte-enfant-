@@ -1,0 +1,5 @@
+a01_pa : j o u e u r a · a f fa i r e 0 1 le billet de 23 h 14 dossier confidentiel : décrivez-le, ne le montrez pas. le contexte un tableau disparaît de la chambre 217 … | interdits visibles : aucun
+
+a01_pb : j o u e u r b · a f fa i r e 0 1 le billet de 23 h 14 dossier partageable seul : il ne contient que votre moitié des indices. le contexte un tableau disparaît d… | interdits visibles : aucun
+
+verdict : votre verdict 3 étoiles — affaire classée : bon coupable, un élément décisif de chaque dossier. 2 étoiles — piste juste : bon coupable, preuve manquante. 1 étoile — dossier rouvert : mauvais coupable — vous avez droit à une seconde accusation avant la solution. | interdits visibles : aucun
